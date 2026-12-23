@@ -8,7 +8,15 @@
     </button>
   </div>
 
-  @if (czyTrenerCelnosci()) {
+  @if (slug() === 'unikaj-przeszkod') {
+    <section class="obszar-gry">
+      <header class="naglowek-gry">
+        <h1>{{ tl.t(nazwa()) }}</h1>
+        <p id="instrukcja-przeszkod">{{ tl.t('Naciśnij spację lub dotknij planszy, by przeskoczyć dolny kolec i ominąć górny.') }}</p>
+      </header>
+      <app-unikaj-przeszkod />
+    </section>
+  } @else if (czyTrenerCelnosci()) {
     <app-trener-celnosci [powiekszony]="czyPowiekszony()" />
   } @else if (czySzybkoscPisania()) {
     <section class="obszar-gry pisanie">

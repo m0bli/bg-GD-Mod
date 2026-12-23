@@ -1,0 +1,20 @@
+<div class="sterowanie">
+  <div class="trudnosci" role="group" [attr.aria-label]="tl.t('Poziom trudności')">
+    @for (poziom of trudnosci; track poziom.nazwa) {
+      <button type="button" [attr.aria-pressed]="trudnosc() === poziom"
+        (click)="wybierzTrudnosc(poziom)">{{ poziom.nazwa }}</button>
+    }
+  </div>
+  <p class="wynik">{{ tl.t('Wynik') }} <strong>{{ wynik() }}</strong></p>
+</div>
+
+<button #strefaSkoku type="button" class="plansza" aria-describedby="instrukcja-przeszkod"
+  [attr.aria-label]="tl.t(stan() === 'gra' ? 'Skocz' : stan() === 'koniec' ? 'Zagraj ponownie' : 'Rozpocznij grę')"
+  (click)="akcja()" (keydown.space)="spacjaNaPlanszy($event)">
+  <canvas #plansza width="1280" height="480" aria-hidden="true"></canvas>
+  @if (stan() !== 'gra') {
+    <span class="akcja">{{ tl.t(stan() === 'koniec' ? 'Zagraj ponownie' : 'Rozpocznij grę') }}</span>
+  }
+</button>
+
+<p class="status" role="status">@if (stan() === 'koniec') { {{ tl.t('Kolizja z kolcem.') }} }</p>
