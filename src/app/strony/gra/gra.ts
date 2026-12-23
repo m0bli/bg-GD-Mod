@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, signal, inject, viewChild } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
@@ -6,6 +6,7 @@ import { WynikiService } from '../../uslugi/wyniki.service';
 import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 import { TrenerCelnosci } from './trener-celnosci/trener-celnosci';
 import { MinigraRozgrywka } from './minigry/minigra-rozgrywka';
+import { UnikajPrzeszkod } from './unikaj-przeszkod/unikaj-przeszkod';
 import { JezykService, type KodJezyka } from '../../uslugi/jezyk.service';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
@@ -65,7 +66,7 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
 
 @Component({
   selector: 'app-gra',
-  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci, MinigraRozgrywka],
+  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci, MinigraRozgrywka, UnikajPrzeszkod],
   templateUrl: './gra.html',
   styleUrls: ['./gra-wspolne.css', './gra-czas-reakcji.css', './gra-szybkosc-pisania.css']
 })
@@ -76,6 +77,7 @@ export class Gra implements OnInit, OnDestroy {
   readonly nazwa = signal('Nie znaleziono gry');
   readonly opis = signal('Ta gra nie istnieje w katalogu.');
   readonly slug = signal('');
+  private readonly unikajPrzeszkod = viewChild(UnikajPrzeszkod);
   readonly czyCzasReakcji = signal(false);
   readonly czySzybkoscPisania = signal(false);
   readonly czyTrenerCelnosci = signal(false);
@@ -134,6 +136,7 @@ export class Gra implements OnInit, OnDestroy {
   }
 
   obsluzSpacje(): void {
+    this.unikajPrzeszkod()?.akcja();
     if (!this.czyCzasReakcji()) return;
     if (this.stan() === 'wynik' || this.stan() === 'zaWczesnie') {
       this.rozpocznijTest();

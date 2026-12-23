@@ -20,5 +20,5 @@ export const WSZYSTKIE_GRY: MiniGra[] = [
   { slug: 'skill-check', nazwa: 'Próba zręczności', opis: 'Zatrzymaj obracający się wskaźnik w wyznaczonej strefie.', kategoria: 'Refleks', symbol: '◴', kolor: '#4c86d8', gotowa: true },
   { slug: 'ukladanka-15', nazwa: 'Układanka 15', opis: 'Ułóż ponumerowane kafelki w prawidłowej kolejności.', kategoria: 'Pamięć', symbol: '▤', kolor: '#9b7ac7', gotowa: false },
   { slug: 'sekwencja-rytmu', nazwa: 'Sekwencja rytmu', opis: 'Odtwórz sekwencję dźwięków i kliknięć.', kategoria: 'Koncentracja', symbol: '♫', kolor: '#c17a91', gotowa: false },
-  { slug: 'unikaj-przeszkod', nazwa: 'Unikaj przeszkód', opis: 'Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.', kategoria: 'Refleks', symbol: '◇', kolor: '#568b9b', gotowa: false }
+  { slug: 'unikaj-przeszkod', nazwa: 'Unikaj przeszkód', opis: 'Przetrwaj serię ruchomych przeszkód i utrzymaj koncentrację.', kategoria: 'Refleks', symbol: '◇', kolor: '#568b9b', gotowa: true }
 ];
