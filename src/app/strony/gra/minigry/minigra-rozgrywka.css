@@ -1,0 +1,84 @@
+:host{display:block;width:100%;min-width:0}
+.obszar-minigry{width:100%;margin:16px auto 0;padding:24px;background:rgba(255,254,249,.95);border:1.5px dashed #bca9dc;border-radius:8px;color:#35254f;text-align:center;box-shadow:3px 4px 0 rgba(53,37,79,.1)}
+.naglowek-minigry{margin:0 auto 18px;max-width:660px}
+.naglowek-minigry .nadtytul{margin:0 0 7px;color:#805bb7;font-size:13px;letter-spacing:1px}
+.naglowek-minigry h2{margin:0;color:#35254f;font:700 clamp(27px,4vw,38px) 'Kalam',cursive}
+.naglowek-minigry>p:last-child{margin:7px auto 0;color:#756e88;font:16px/1.45 'Patrick Hand',cursive}
+.start-minigry{display:grid;justify-items:center;gap:12px;padding:20px}
+.ikona-minigry{display:grid;place-items:center;width:58px;height:58px;background:#eee7ff;border:1px dashed #9679c4;border-radius:15px;color:#7546c8;font-size:29px}
+.start-minigry p{margin:0;color:#625977;font:18px 'Patrick Hand',cursive}
+.przycisk-minigry{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:9px 18px;border:1.5px dashed #35254f;border-radius:6px;background:#7546c8;color:#fff;font:17px 'Patrick Hand',cursive;cursor:pointer;box-shadow:3px 3px 0 #35254f}
+.przycisk-minigry:hover{background:#6337b3;transform:translateY(1px)}
+.przycisk-minigry:focus-visible,.opcje-stroopa button:focus-visible,.siatka-kwadratow button:focus-visible,.siatka-kolorow button:focus-visible,.siatka-krecika button:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
+.wynik-minigry{display:grid;justify-items:center;gap:10px;padding:20px}
+.wynik-znacznik{padding:5px 10px;background:#d7f0e5;border:1px dashed #589a7c;border-radius:5px;color:#28644e;font:700 13px 'Patrick Hand',cursive;letter-spacing:.8px}
+.wynik-znacznik.przegrana{background:#ffe5df;border-color:#c8796e;color:#8f4038}
+.wynik-minigry h3{margin:0;color:#35254f;font:700 29px 'Kalam',cursive}
+.wynik-punkty{display:grid;gap:0}
+.wynik-punkty strong{color:#7546c8;font:700 38px 'Kalam',cursive}
+.wynik-punkty span{color:#756e88;font:14px 'Patrick Hand',cursive}
+.wynik-minigry p{margin:0;color:#756e88;font:15px 'Patrick Hand',cursive}
+.pasek-postepu-minigry{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 auto 12px;padding:8px 11px;background:#eee7ff;border:1px dashed #bca9dc;border-radius:5px;color:#59437d;font:15px 'Patrick Hand',cursive}
+.instrukcja-minigry,.opis-zadania{margin:8px auto 13px;color:#756e88;font:16px 'Patrick Hand',cursive}
+.siatka-kwadratow{display:grid;width:min(420px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:15px auto}
+.siatka-kwadratow button{min-width:0;width:100%;height:auto;aspect-ratio:1;border:1.5px dashed #a894c7;border-radius:clamp(2px,1vw,7px);background:#f2edf9;cursor:pointer;transition:background .12s,transform .12s}
+.siatka-kwadratow button:disabled{cursor:default}
+.siatka-kwadratow button.podswietlony{background:#f6d66b;border:2px solid #9a7a29;box-shadow:inset 0 0 0 5px #ffe9a2}
+.siatka-kwadratow button.zaznaczony{background:#b99aef;border:2px solid #7546c8;box-shadow:inset 0 0 0 4px #e5d7ff}
+.siatka-kwadratow:not(.podglad) button:hover{transform:scale(.97)}
+.etykieta-minigry{margin:10px 0 4px;color:#805bb7;font:700 15px 'Patrick Hand',cursive}
+.ciag-liczb{margin:8px auto 20px;color:#35254f;font:700 clamp(36px,8vw,60px) 'Kalam',cursive;letter-spacing:8px;user-select:none;-webkit-user-select:none}
+.pole-odpowiedzi{display:block;width:min(100%,520px);min-height:48px;margin:12px auto;padding:10px 13px;border:1.5px dashed #aa94c8;border-radius:6px;background:#fff;color:#35254f;font:19px 'Patrick Hand',cursive;text-align:center}
+.pole-odpowiedzi:focus{outline:3px solid #ff806d;outline-offset:2px}
+.slowo-stroopa{margin:18px auto;padding:18px 8px;font:900 clamp(42px,8vw,68px) 'Fredoka',sans-serif;letter-spacing:1px;text-shadow:0 1px 0 #0002}
+.opcje-stroopa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:580px;margin:0 auto}
+.opcje-stroopa button{min-height:48px;padding:8px 5px;background:#fffefa;border:1.5px dashed #bca9dc;border-radius:6px;color:#59437d;font:16px 'Patrick Hand',cursive;cursor:pointer}
+.opcje-stroopa button:hover{background:#eee7ff;border-color:#7546c8}
+.siatka-kolorow{display:grid;width:min(420px,92vw);aspect-ratio:1;gap:clamp(2px,.55vw,8px);justify-content:center;margin:16px auto}
+.siatka-kolorow button{min-width:0;width:100%;aspect-ratio:1;border:2px solid #fff;border-radius:clamp(2px,1vw,7px);box-shadow:0 1px 4px #35254f44;cursor:pointer}
+.siatka-krecika{display:grid;grid-template-columns:repeat(3,76px);gap:9px;justify-content:center;margin:16px auto}
+.siatka-krecika button{display:grid;place-items:center;width:76px;height:76px;border:1.5px dashed #bca9dc;border-radius:50%;background:#e8e1ef;color:#35254f;font:34px 'Fredoka',sans-serif;cursor:pointer}
+.siatka-krecika button.krecik{background:#bde4ce;border:2px solid #438d70;color:#245e48;box-shadow:inset 0 -7px 0 #83c9a5;animation:krecik-wyskocz .13s ease-out}
+.siatka-krecika button.trafiony{background:#ffe9a8;border:2px solid #d59a2c;box-shadow:0 0 0 5px #f4c85a66;animation:krecik-trafiony .42s ease-out}
+.efekt-trafienia{color:#8a5a08;font:700 19px 'Fredoka',sans-serif;text-shadow:0 1px #fff;animation:licznik-trafienia .42s ease-out}
+@keyframes krecik-wyskocz{from{transform:scale(.7)}to{transform:scale(1)}}
+@keyframes krecik-trafiony{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(.94)}}
+@keyframes licznik-trafienia{0%{opacity:0;transform:translateY(9px) scale(.7)}35%{opacity:1;transform:translateY(-3px) scale(1.12)}100%{opacity:0;transform:translateY(-13px) scale(.9)}}
+.siatka-krecika button.pulapka{background:#ffe2dc;border:2px solid #c8796e;color:#a33f38}
+.skill-kolo{position:relative;display:block;box-sizing:border-box;width:280px;height:280px;margin:22px auto 12px;padding:0;border:4px solid #111318;border-radius:50%;background:#414750;box-shadow:inset 0 0 0 2px #69717a,0 4px 14px #1118;cursor:pointer;overflow:visible;touch-action:manipulation}
+.skill-grafika{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
+.skill-tor{stroke:#171a1f;stroke-width:8;opacity:1}
+.skill-strefa{stroke:#e5e8eb;filter:drop-shadow(0 0 1px #111)}
+.skill-wskazowka{stroke:#d21f25;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #111)}
+.skill-koncowka{fill:#e32128;stroke:#8d1016;stroke-width:1}
+.skill-srodek{fill:#17191d;stroke:#08090b;stroke-width:2}
+.skill-klawisz{fill:#090a0c;stroke:#777d83;stroke-width:1}
+.skill-tekst-klawisza{fill:#f6f6f6;font:700 13px Arial,sans-serif;pointer-events:none}
+.skill-przycisk{margin:0 auto}
+.tekst-wyzwania{max-width:620px;margin:14px auto;padding:16px;background:#fffef9;border:1.5px dashed #bca9dc;border-radius:6px;color:#35254f;font:18px/1.5 'Patrick Hand',cursive}
+.podpis-bledu{color:#a34843;font:14px 'Patrick Hand',cursive}
+@media(max-width:600px){
+ .obszar-minigry{padding:18px 12px}
+ .opcje-stroopa{grid-template-columns:repeat(2,minmax(0,1fr))}.siatka-krecika{grid-template-columns:repeat(3,66px)}.siatka-krecika button{width:66px;height:66px}
+ .skill-kolo{width:250px;height:250px}
+ .pasek-postepu-minigry{justify-content:center}.tekst-wyzwania{font-size:16px}
+}
+html.motyw-ciemny .obszar-minigry{background:#241f2d;border-color:#655777;color:#eee8f5}
+html.motyw-ciemny .naglowek-minigry h2,html.motyw-ciemny .wynik-minigry h3{color:#f4edff}
+html.motyw-ciemny .naglowek-minigry>p:last-child,html.motyw-ciemny .start-minigry p,html.motyw-ciemny .instrukcja-minigry,html.motyw-ciemny .opis-zadania{color:#c0b6ce}
+html.motyw-ciemny .pasek-postepu-minigry{background:#30283b;border-color:#76658c;color:#e4d8f6}
+html.motyw-ciemny .siatka-kwadratow button{background:#30283b;border-color:#76658c}
+html.motyw-ciemny .siatka-kwadratow button.podswietlony{background:#7d6930;border-color:#d6bd67;box-shadow:inset 0 0 0 5px #aa8d43}
+html.motyw-ciemny .siatka-kwadratow button.zaznaczony{background:#7652a2;border-color:#b99aef;box-shadow:inset 0 0 0 4px #9c7bc8}
+html.motyw-ciemny .ciag-liczb{color:#f2eaff}
+html.motyw-ciemny .pole-odpowiedzi{background:#211c2a;border-color:#75658a;color:#f2edf8}
+html.motyw-ciemny .opcje-stroopa button{background:#30283b;border-color:#76658c;color:#eee8f5}
+html.motyw-ciemny .siatka-krecika button{background:#30283b;border-color:#76658c;color:#eee8f5}
+html.motyw-ciemny .siatka-krecika button.krecik{background:#285b48;border-color:#69b58d;color:#e5fff1}
+html.motyw-ciemny .siatka-krecika button.trafiony{background:#71551c;border-color:#e8bc54}
+html.motyw-ciemny .efekt-trafienia{color:#ffe5a0;text-shadow:0 1px #35254f}
+html.motyw-ciemny .tekst-wyzwania{background:#211c2a;border-color:#75658a;color:#f2edf8}
+html.motyw-ciemny .skill-kolo{background:#303640;border-color:#111318}
+html.motyw-ciemny .skill-tor{stroke:#171a1f;opacity:1}
+html.motyw-ciemny .skill-strefa{stroke:#e5e8eb}
+html.motyw-ciemny .skill-wskazowka{stroke:#e32128}

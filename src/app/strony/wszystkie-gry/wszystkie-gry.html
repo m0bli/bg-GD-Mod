@@ -2,51 +2,51 @@
 
 <main class="podstrona">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">KATALOG TESTÓW</p>
-    <h1>Wszystkie gry</h1>
-    <p>Wybierz kategorię albo wyszukaj test. Kolejne minigry będą pojawiać się tutaj w miarę rozwoju projektu.</p>
+    <p class="nadtytul">{{ tl.t("KATALOG TESTÓW") }}</p>
+    <h1>{{ tl.t("Wszystkie gry") }}</h1>
+    <p>{{ tl.t("Wybierz kategorię albo wyszukaj test. Kolejne minigry będą pojawiać się tutaj w miarę rozwoju projektu.") }}</p>
   </header>
 
   <section class="narzedzia">
     <label class="wyszukiwarka">
       <span aria-hidden="true">⌕</span>
-      <input type="search" placeholder="Szukaj gry lub kategorii..." [value]="szukanaFraza()" (input)="ustawFraze($event)" aria-label="Szukaj gry" />
+      <input type="search" [placeholder]="tl.t('Szukaj gry lub kategorii...')" [value]="szukanaFraza()" (input)="ustawFraze($event)" [attr.aria-label]="tl.t('Szukaj gry')" />
     </label>
 
-    <div class="filtry" aria-label="Filtruj według kategorii">
+    <div class="filtry" [attr.aria-label]="tl.t('Filtruj według kategorii')">
       @for (kategoria of kategorie; track kategoria) {
-        <button type="button" [class.aktywny]="wybranaKategoria() === kategoria" (click)="ustawKategorie(kategoria)">{{ kategoria }}</button>
+        <button type="button" [class.aktywny]="wybranaKategoria() === kategoria" (click)="ustawKategorie(kategoria)">{{ tl.t(kategoria) }}</button>
       }
     </div>
   </section>
 
   <section class="katalog">
-    <div class="licznik-wynikow"><strong>{{ przefiltrowaneGry().length }}</strong> gier w katalogu</div>
+    <div class="licznik-wynikow"><strong>{{ przefiltrowaneGry().length }}</strong> {{ tl.t("gier w katalogu") }}</div>
     <div class="siatka-katalogu">
       @for (gra of przefiltrowaneGry(); track gra.slug) {
         <a class="karta-katalogu" [routerLink]="['/gra', gra.slug]" [style.--kolor]="gra.kolor">
-          <div class="karta-top"><span>{{ gra.kategoria }}</span><b>↗</b></div>
+          <div class="karta-top"><span>{{ tl.t(gra.kategoria) }}</span><b>↗</b></div>
           <div class="symbol-karty">{{ gra.symbol }}</div>
-          <h2>{{ gra.nazwa }}</h2>
-          <p>{{ gra.opis }}</p>
+          <h2>{{ tl.t(gra.nazwa) }}</h2>
+          <p>{{ tl.t(gra.opis) }}</p>
           <div class="karta-status">
             @if (gra.gotowa) {
-              <span class="gotowa">Dostępna</span>
+              <span class="gotowa">{{ tl.t("Dostępna") }}</span>
             } @else {
-              <span class="w-przygotowaniu">W przygotowaniu</span>
+              <span class="w-przygotowaniu">{{ tl.t("W przygotowaniu") }}</span>
             }
-            <span>Otwórz →</span>
+            <span>{{ tl.t("Otwórz") }} →</span>
           </div>
         </a>
       } @empty {
         <div class="brak-wynikow">
-          <strong>Nie znaleziono takiej gry.</strong>
-          <p>Zmień wyszukiwaną frazę albo wybierz inną kategorię.</p>
-          <button type="button" (click)="ustawFraze($event); ustawKategorie('Wszystkie')">Wyczyść filtry</button>
+          <strong>{{ tl.t("Nie znaleziono takiej gry.") }}</strong>
+          <p>{{ tl.t("Zmień wyszukiwaną frazę albo wybierz inną kategorię.") }}</p>
+          <button type="button" (click)="ustawFraze($event); ustawKategorie('Wszystkie')">{{ tl.t("Wyczyść filtry") }}</button>
         </div>
       }
     </div>
   </section>
 </main>
 
-<footer class="stopka-podstrony"><a routerLink="/">← Strona główna</a><span>BenchmarkGames · katalog gier</span></footer>
+<footer class="stopka-podstrony"><a routerLink="/">{{ tl.t("← Strona główna") }}</a><span>{{ tl.t("BenchmarkGames · katalog gier") }}</span></footer>

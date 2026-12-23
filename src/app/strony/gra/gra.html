@@ -1,78 +1,94 @@
 <app-nawigacja />
-<main class="ekran-gry" obslugaSpacji (spacja)="obsluzSpacje()">
-  <a routerLink="/gry" class="powrot">← Wszystkie gry</a>
+<main class="ekran-gry" [class.powiekszony]="czyPowiekszony()" obslugaSpacji (spacja)="obsluzSpacje()">
+  <div class="pasek-narzedzi-gry">
+    <a routerLink="/gry" class="powrot">{{ tl.t("← Wszystkie gry") }}</a>
+    <button type="button" class="przycisk-powiekszenia" [attr.aria-pressed]="czyPowiekszony()" (click)="przelaczPowiekszenie()">
+      <span aria-hidden="true">{{ czyPowiekszony() ? '↙' : '⛶' }}</span>
+      {{ tl.t(czyPowiekszony() ? 'Pomniejsz test' : 'Powiększ test') }}
+    </button>
+  </div>
 
-  @if (czyTrenerCelnosci()) {
-    <app-trener-celnosci />
+  @if (slug() === 'unikaj-przeszkod') {
+    <section class="obszar-gry">
+      <header class="naglowek-gry">
+        <h1>{{ tl.t(nazwa()) }}</h1>
+        <p id="instrukcja-przeszkod">{{ tl.t('Naciśnij spację lub dotknij planszy, by przeskoczyć dolny kolec i ominąć górny.') }}</p>
+      </header>
+      <app-unikaj-przeszkod />
+    </section>
+  } @else if (czyTrenerCelnosci()) {
+    <app-trener-celnosci [powiekszony]="czyPowiekszony()" />
   } @else if (czySzybkoscPisania()) {
     <section class="obszar-gry pisanie">
       <header class="naglowek-gry">
-        <p class="nadtytul">TEST PISANIA / 02</p>
-        <h1>Szybkość pisania</h1>
-        <p>Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.</p>
+        <p class="nadtytul">{{ tl.t("TEST PISANIA / 02") }}</p>
+        <h1>{{ tl.t("Szybkość pisania") }}</h1>
+        <p>{{ tl.t("Wybierz długość tekstu, a następnie przepisz go możliwie szybko i dokładnie. Każdy błędny znak zostanie zapamiętany, nawet po poprawieniu go Backspace'em.") }}</p>
       </header>
       @if (!startPisania() && !zakonczonePisanie()) {
-        <div class="wybor-dlugosci" role="group" aria-label="Długość tekstu">
-          <button type="button" [class.aktywna]="dlugoscTekstu() === 'krotki'" (click)="zmienDlugosc('krotki')">Krótki</button>
-          <button type="button" [class.aktywna]="dlugoscTekstu() === 'sredni'" (click)="zmienDlugosc('sredni')">Średni</button>
-          <button type="button" [class.aktywna]="dlugoscTekstu() === 'dlugi'" (click)="zmienDlugosc('dlugi')">Długi</button>
+        <div class="wybor-dlugosci" role="group" [attr.aria-label]="tl.t('Długość tekstu')">
+          <button type="button" [class.aktywna]="dlugoscTekstu() === 'krotki'" (click)="zmienDlugosc('krotki')">{{ tl.t("Krótki") }}</button>
+          <button type="button" [class.aktywna]="dlugoscTekstu() === 'sredni'" (click)="zmienDlugosc('sredni')">{{ tl.t("Średni") }}</button>
+          <button type="button" [class.aktywna]="dlugoscTekstu() === 'dlugi'" (click)="zmienDlugosc('dlugi')">{{ tl.t("Długi") }}</button>
         </div>
       }
-      <div class="tekst-do-przepisania" aria-label="Tekst do przepisania">
+      <div class="tekst-do-przepisania" [attr.aria-label]="tl.t('Tekst do przepisania')" (copy)="blokujKopiowanie($event)">
         @for (litera of literyTekstu(); track $index; let i = $index) {
           <span [class.poprawna]="wpisanyTekst().length > i && wpisanyTekst()[i] === litera"
                 [class.bledna]="wpisanyTekst().length > i && wpisanyTekst()[i] !== litera">{{ litera }}</span>
         }
       </div>
       @if (!zakonczonePisanie()) {
-        <label class="etykieta-pisania" for="pole-pisania">WPISZ TEKST PONIŻEJ</label>
+        <label class="etykieta-pisania" for="pole-pisania">{{ tl.t("WPISZ TEKST PONIŻEJ") }}</label>
         <textarea id="pole-pisania" class="pole-pisania" rows="4" [value]="wpisanyTekst()"
           [attr.maxlength]="tekst().length" (beforeinput)="rejestrujWprowadzanie($event)"
-          (input)="aktualizujPisanie($event)" placeholder="Zacznij tutaj..."
+          (input)="aktualizujPisanie($event)" (paste)="blokujWklejanie($event)" (drop)="blokujWklejanie($event)" [placeholder]="tl.t('Zacznij tutaj...')"
           spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-        <div class="postep-pisania"><span>{{ wpisanyTekst().length }} / {{ tekst().length }} znaków</span><span>{{ dokladnosc() }}% dokładności · {{ liczbaBledow() }} błędów</span></div>
+        <div class="postep-pisania"><span>{{ wpisanyTekst().length }} / {{ tekst().length }} {{ tl.t('znaków') }}</span><span>{{ dokladnosc() }}% {{ tl.t('dokładności') }} · {{ liczbaBledow() }} {{ tl.t('błędów') }}</span></div>
       } @else {
         <div class="wynik-pisania">
-          <div><strong>{{ wpm() }}</strong><span>WPM netto</span></div>
-          <div><strong>{{ dokladnosc() }}%</strong><span>Dokładność</span></div>
-          <div><strong>{{ liczbaBledow() }}</strong><span>Wszystkie błędy</span></div>
+          <div><strong>{{ wpm() }}</strong><span>{{ tl.t('WPM netto') }}</span></div>
+          <div><strong>{{ dokladnosc() }}%</strong><span>{{ tl.t("Dokładność") }}</span></div>
+          <div><strong>{{ liczbaBledow() }}</strong><span>{{ tl.t("Wszystkie błędy") }}</span></div>
         </div>
-        <p class="komunikat-pisania">Ukończono w {{ (czasPisania()! / 1000).toFixed(1) }} s. Błędy pozostają policzone również po ich poprawieniu.</p>
-        <button type="button" class="przycisk" (click)="nowaProbaPisania()">Następny tekst ↻</button>
-        <a class="link-statystyki" routerLink="/statystyki">Zobacz historię wyników →</a>
+        <p class="komunikat-pisania">{{ tl.t('Ukończono w {seconds} s. Błędy pozostają policzone również po ich poprawieniu.').replace('{seconds}', (czasPisania()! / 1000).toFixed(1)) }}</p>
+        <button type="button" class="przycisk" (click)="nowaProbaPisania()">{{ tl.t("Następny tekst ↻") }}</button>
+        <a class="link-statystyki" routerLink="/statystyki">{{ tl.t("Zobacz historię wyników →") }}</a>
       }
-      <div class="instrukcja"><span>Tempo: słowa na minutę (WPM netto)</span><span>Backspace nie usuwa naliczonych błędów</span></div>
+      <div class="instrukcja"><span>{{ tl.t("Tempo: słowa na minutę (WPM netto)") }}</span><span>{{ tl.t("Backspace nie usuwa naliczonych błędów") }}</span></div>
     </section>
   } @else if (czyCzasReakcji()) {
     <section class="obszar-gry">
       <header class="naglowek-gry">
-        <p class="nadtytul">TEST REFLEKSU / 01</p><h1>Czas reakcji</h1>
-        <p>Po rozpoczęciu poczekaj na zielony sygnał. Kliknij pole lub naciśnij spację dopiero wtedy — wcześniejsza reakcja oznacza falstart.</p>
+        <p class="nadtytul">{{ tl.t("TEST REFLEKSU / 01") }}</p><h1>{{ tl.t("Czas reakcji") }}</h1>
+        <p>{{ tl.t("Po rozpoczęciu poczekaj na zielony sygnał. Kliknij pole lub naciśnij spację dopiero wtedy — wcześniejsza reakcja oznacza falstart.") }}</p>
       </header>
       <button type="button" class="plansza" [class.czekanie]="stan() === 'czekanie'" [class.teraz]="stan() === 'teraz'"
         [class.falstart]="stan() === 'zaWczesnie'" [class.rezultat]="stan() === 'wynik'"
         [disabled]="stan() === 'zaWczesnie' || stan() === 'wynik'" (click)="kliknijPlansze()" aria-live="polite">
         @switch (stan()) {
-          @case ('start') { <span>GOTOWY?</span><strong>Kliknij lub naciśnij spację</strong> }
-          @case ('czekanie') { <span>CHWILA CIERPLIWOŚCI</span><strong>Czekaj na zielone...</strong> }
-          @case ('teraz') { <span class="sygnal-klik">KLIK!</span> }
-          @case ('zaWczesnie') { <span>FALSTART</span><strong>Za wcześnie!</strong> }
-          @case ('wynik') { <span>TWÓJ CZAS</span><strong>{{ ostatniCzas() }} ms</strong> }
+          @case ('start') { <span>{{ tl.t("GOTOWY?") }}</span><strong>{{ tl.t("Kliknij lub naciśnij spację") }}</strong> }
+          @case ('czekanie') { <span>{{ tl.t("CHWILA CIERPLIWOŚCI") }}</span><strong>{{ tl.t("Czekaj na zielone...") }}</strong> }
+          @case ('teraz') { <span class="sygnal-klik">{{ tl.t("KLIK!") }}</span> }
+          @case ('zaWczesnie') { <span>{{ tl.t("FALSTART") }}</span><strong>{{ tl.t("Za wcześnie!") }}</strong> }
+          @case ('wynik') { <span>{{ tl.t("TWÓJ CZAS") }}</span><strong>{{ ostatniCzas() }} ms</strong> }
         }
       </button>
-      @if (stan() === 'zaWczesnie') { <div class="wynik-komunikat"><p>Nie reaguj, dopóki pole nie zmieni się na zielone. Spróbuj jeszcze raz.</p><button type="button" class="przycisk" (click)="rozpocznijTest()">Spróbuj ponownie</button></div> }
+      @if (stan() === 'zaWczesnie') { <div class="wynik-komunikat"><p>{{ tl.t("Nie reaguj, dopóki pole nie zmieni się na zielone. Spróbuj jeszcze raz.") }}</p><button type="button" class="przycisk" (click)="rozpocznijTest()">{{ tl.t("Spróbuj ponownie") }}</button></div> }
       @if (stan() === 'wynik') {
-        <div class="wynik-komunikat"><p>{{ najlepszyWynik() === ostatniCzas() ? 'To Twój najlepszy zapisany wynik!' : 'Dobra próba. Sprawdź, czy następnym razem uda się szybciej.' }}</p>
-          <button type="button" class="przycisk" (click)="rozpocznijTest()">Jeszcze raz</button><a class="link-statystyki" routerLink="/statystyki">Zobacz swoje statystyki →</a></div>
+        <div class="wynik-komunikat"><p>{{ tl.t(najlepszyWynik() === ostatniCzas() ? 'To Twój najlepszy zapisany wynik!' : 'Dobra próba. Sprawdź, czy następnym razem uda się szybciej.') }}</p>
+          <button type="button" class="przycisk" (click)="rozpocznijTest()">{{ tl.t("Jeszcze raz") }}</button><a class="link-statystyki" routerLink="/statystyki">{{ tl.t("Zobacz swoje statystyki →") }}</a></div>
       }
-      <div class="instrukcja"><span>1. Kliknij pole lub naciśnij spację</span><span>2. Poczekaj na zielony kolor</span><span>3. Zareaguj jak najszybciej</span></div>
+      <div class="instrukcja"><span>{{ tl.t("1. Kliknij pole lub naciśnij spację") }}</span><span>{{ tl.t("2. Poczekaj na zielony kolor") }}</span><span>{{ tl.t("3. Zareaguj jak najszybciej") }}</span></div>
     </section>
+  } @else if (czyMinigraSpecjalna()) {
+    <app-minigra-rozgrywka [slug]="slug()" />
   } @else {
     <section class="obszar-gry niedostepna">
-      <p class="nadtytul">BENCHMARKGAMES / TEST</p><div class="symbol">✦</div><h1>{{ nazwa() }}</h1><p>{{ opis() }}</p>
-      <div class="separator"></div><strong>TA MINIGRA JEST W PRZYGOTOWANIU</strong>
-      <p class="informacja">Na ten moment działają test czasu reakcji i szybkości pisania. Pozostałe gry będą dodawane osobno.</p>
-      <a routerLink="/gry" class="przycisk">Wróć do katalogu gier</a>
+      <p class="nadtytul">{{ tl.t("BENCHMARKGAMES / TEST") }}</p><div class="symbol">✦</div><h1>{{ tl.t(nazwa()) }}</h1><p>{{ tl.t(opis()) }}</p>
+      <div class="separator"></div><strong>{{ tl.t("TA MINIGRA JEST W PRZYGOTOWANIU") }}</strong>
+      <p class="informacja">{{ tl.t("Ta minigra jest jeszcze przygotowywana. Jej karta pozostaje w katalogu jako zapowiedź kolejnej mechaniki.") }}</p>
+      <a routerLink="/gry" class="przycisk">{{ tl.t("Wróć do katalogu gier") }}</a>
     </section>
   }
 </main>

@@ -70,9 +70,8 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .ksiega-statystyk{display:flex;flex-direction:column;align-items:center;gap:15px;margin:27px auto 42px;perspective:1400px}
 .ksiega-okladka{position:relative;width:min(100%,780px);padding:10px;background:#7652a2;border:2px solid #35254f;border-radius:7px 12px 9px 7px;box-shadow:7px 7px 0 rgba(53,37,79,.22)}
 .ksiega-grzbiet{position:absolute;z-index:3;top:0;bottom:0;left:17px;width:13px;background:repeating-linear-gradient( to bottom,#c5a9df 0 5px,#7652a2 5px 10px);border-left:2px solid rgba(53,37,79,.35);border-right:1px solid rgba(53,37,79,.35);pointer-events:none}
-.ksiega{position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}
-.strona-ksiegi{position:absolute;inset:0;min-height:290px;padding:24px 25px 22px 48px;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 30px,#e9e0f3 31px,#fffef9 32px);border:1px solid #d5c7e5;border-radius:3px 7px 6px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.strona-tylna{transform:rotateY(180deg)}
+.ksiega{position:relative;min-height:290px}
+.strona-ksiegi{position:absolute;inset:0;min-height:290px;padding:24px 25px 22px 48px;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 30px,#e9e0f3 31px,#fffef9 32px);border:1px solid #d5c7e5;border-radius:3px 7px 6px 3px;overflow:hidden}
 .strona-ksiegi h2{margin:0 0 10px;color:#35254f;font:700 29px 'Kalam',cursive}
 .strona-ksiegi>.nadtytul{margin:0 0 4px;color:#805bb7;font:700 13px 'Patrick Hand',cursive;letter-spacing:1px}
 .podsumowanie-ksiegi{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 0}
@@ -86,24 +85,17 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .przycisk-ksiegi:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #35254f}
 .przycisk-ksiegi:focus-visible{outline:3px solid #ff806d;outline-offset:3px}
 @media(max-width:700px){.ksiega-statystyk{margin:22px auto 32px}.ksiega-okladka{padding:7px}.ksiega,.strona-ksiegi{min-height:380px}.strona-ksiegi{padding:20px 13px 20px 34px}.ksiega-grzbiet{left:10px;width:9px}.podsumowanie-ksiegi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.podsumowanie-ksiegi .kafelek-stat{min-height:105px;padding:9px}.podsumowanie-ksiegi .kafelek-stat strong{font-size:24px}.strona-ksiegi h2{font-size:25px}}
-@media(prefers-reduced-motion:reduce){.ksiega{transition:none}}
-
-
-/* Pionowa księga i realistyczniejsza animacja przewracania kartki */
+/* Księga statystyk */
 .ksiega-statystyk{margin:30px auto 48px;perspective:1800px}
 .ksiega-okladka{width:min(100%,590px);padding:15px;background:linear-gradient(115deg,#5b3d82,#8863b3 48%,#67478f);border:2px solid #35254f;border-radius:8px 14px 11px 8px;box-shadow:9px 10px 0 rgba(53,37,79,.2),inset 0 0 0 3px rgba(255,255,255,.12);position:relative}
 .ksiega-okladka::before,.ksiega-okladka::after{content:'✦';position:absolute;z-index:4;color:#f6d66b;font-size:19px;pointer-events:none}
 .ksiega-okladka::before{top:12px;right:17px}
 .ksiega-okladka::after{bottom:12px;left:17px}
 .ksiega-grzbiet{left:18px;width:15px;background:repeating-linear-gradient(to bottom,#e2c98a 0 2px,transparent 2px 9px);border-left:1px solid rgba(255,255,255,.45);border-right:1px solid rgba(40,25,60,.55)}
-.ksiega{height:700px;min-height:700px;transform-style:preserve-3d;position:relative}
-.kartka-obrotowa{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;transition:transform 1.15s cubic-bezier(.45,.05,.22,1),filter 1.15s ease;filter:drop-shadow(3px 4px 3px rgba(44,30,62,.13))}
-.ksiega.odwrocona .kartka-obrotowa{transform:rotateY(-180deg);filter:drop-shadow(-3px 4px 4px rgba(44,30,62,.2))}
-.strona-ksiegi{height:100%;min-height:700px;padding:48px 30px 34px 62px;overflow:hidden;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 31px,#e6deef 32px,#fffef9 33px);border:1px solid #d5c7e5;border-radius:3px 7px 7px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;inset:0;box-shadow:inset 8px 0 15px rgba(80,54,112,.07),inset -3px 0 8px rgba(80,54,112,.05)}
+.ksiega{height:700px;min-height:700px;position:relative}
+.strona-ksiegi{height:100%;min-height:700px;padding:48px 30px 34px 62px;overflow:hidden;background:repeating-linear-gradient(to bottom,#fffef9 0,#fffef9 31px,#e6deef 32px,#fffef9 33px);border:1px solid #d5c7e5;border-radius:3px 7px 7px 3px;position:absolute;inset:0;box-shadow:inset 8px 0 15px rgba(80,54,112,.07),inset -3px 0 8px rgba(80,54,112,.05)}
 .strona-ksiegi::before{content:'';position:absolute;top:0;bottom:0;left:31px;width:15px;background:radial-gradient(circle at center 12px,#b7a3d0 0 3px,transparent 3.5px) center top/15px 34px repeat-y;opacity:.8}
 .strona-ksiegi::after{content:'';position:absolute;top:0;bottom:0;left:53px;border-left:1px solid rgba(235,128,132,.35);pointer-events:none}
-.strona-przednia{transform:rotateY(0deg);transform-origin:left center}
-.strona-tylna{transform:rotateY(180deg)}
 .ozdoba-ksiegi{display:block;margin:0 0 9px;color:#c39b42;font:18px 'Patrick Hand',cursive;letter-spacing:7px;text-align:center}
 .strona-ksiegi h2{margin:0 0 15px;font-size:34px}
 .podsumowanie-ksiegi{display:flex;flex-direction:column;gap:12px;margin:17px 0 0}
@@ -117,9 +109,6 @@ td span.normalnie{color:#a46b32;font-weight:900}
 .przycisk-ksiegi:hover{transform:translate(1px,2px);box-shadow:2px 2px 0 #35254f}
 @media(max-width:700px){.ksiega-okladka{width:min(100%,520px);padding:10px}.ksiega,.strona-ksiegi{height:690px;min-height:690px}.strona-ksiegi{padding:42px 17px 32px 47px}.strona-ksiegi::before{left:20px}.strona-ksiegi::after{left:39px}.ksiega-grzbiet{left:12px;width:10px}.podsumowanie-ksiegi{gap:10px}.podsumowanie-ksiegi .kafelek-stat{min-height:96px;padding:11px 12px}.podsumowanie-ksiegi .kafelek-stat strong{font-size:29px}.strona-ksiegi h2{font-size:30px}}
 @media(max-width:390px){.ksiega,.strona-ksiegi{height:720px;min-height:720px}.podsumowanie-ksiegi .kafelek-stat strong{font-size:25px}.podsumowanie-ksiegi .kafelek-stat>span{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.kartka-obrotowa{transition:none}}
-
-
 /* Wielostronicowa księga statystyk */
 .ksiega-statystyk{margin:24px auto 34px;gap:10px;perspective:1500px}
 .ksiega-okladka{width:min(100%,570px);padding:12px}
@@ -200,4 +189,77 @@ td span.normalnie{color:#a46b32;font-weight:900}
 }
 @media(max-width:390px){
   .ksiega,.strona-ksiegi.strona-zawartosc{height:720px;min-height:720px}
+}
+
+
+/* Filtr zakresu oraz wykresy dzienne wewnątrz księgi statystyk. */
+.filtr-okresu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 850px;
+  margin: 22px 0 8px;
+  padding: 12px 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px dashed var(--line);
+  border-radius: 5px 8px 4px 7px;
+}
+.filtr-opis { display: flex; flex-direction: column; gap: 2px; }
+.filtr-opis strong { color: var(--purple-dark); font: 700 18px 'Kalam', cursive; }
+.filtr-opis small { color: var(--muted); font: 14px 'Patrick Hand', cursive; }
+.filtr-okresu-przyciski { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtr-okresu-przyciski button {
+  padding: 6px 10px;
+  color: var(--purple-dark);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font: 14px 'Patrick Hand', cursive;
+  cursor: pointer;
+}
+.filtr-okresu-przyciski button.aktywny {
+  color: #fff;
+  background: #7652a2;
+  border-color: #7652a2;
+}
+.filtr-okresu-przyciski button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+.wykres-statystyk {
+  margin: 13px 0 26px;
+  padding: 12px 14px 10px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1px dashed var(--line);
+  border-radius: 5px 8px 4px 7px;
+}
+.wykres-naglowek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.wykres-naglowek>div { display: flex; flex-direction: column; gap: 2px; }
+.wykres-naglowek strong { color: var(--purple-dark); font: 700 17px 'Kalam', cursive; }
+.wykres-naglowek small,.wykres-naglowek>span {
+  color: var(--muted);
+  font: 13px 'Patrick Hand', cursive;
+}
+.wykres-statystyk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wykres-siatka { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 6; opacity: .7; }
+.wykres-linia { fill: none; stroke: var(--purple); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.wykres-punkt { fill: var(--coral); stroke: var(--paper); stroke-width: 3; }
+.wykres-osie { display: flex; justify-content: space-between; color: var(--muted); font: 12px 'Patrick Hand', cursive; }
+.wykres-brak { margin: 18px 4px 12px; color: var(--muted); font: 14px 'Patrick Hand', cursive; text-align: center; }
+.strona-ksiegi.strona-zawartosc { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+@media(max-width:700px) {
+  .filtr-okresu { align-items: stretch; flex-direction: column; margin-top: 17px; }
+  .filtr-okresu-przyciski { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .filtr-okresu-przyciski button { padding: 7px 5px; font-size: 13px; }
+  .wykres-statystyk { padding: 10px 9px 8px; }
+  .wykres-naglowek strong { font-size: 15px; }
 }

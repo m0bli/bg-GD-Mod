@@ -1,0 +1,74 @@
+.sterowanie,
+.trudnosci {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sterowanie {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.trudnosci button {
+  padding: 0.4rem 0.65rem;
+  color: #e7edff;
+  background: #202d47;
+  border: 1px solid #53688e;
+  border-radius: 0.4rem;
+}
+
+.trudnosci button[aria-pressed='true'] {
+  color: #121b30;
+  background: #72f0da;
+  border-color: #72f0da;
+  font-weight: 700;
+}
+
+.wynik {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.plansza {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #53688e;
+  border-radius: 0.65rem;
+  background: #121b30;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.plansza canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plansza:focus-visible,
+.trudnosci button:focus-visible {
+  outline: 2px solid #4f80e2;
+  outline-offset: 3px;
+}
+
+.akcja {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.45rem 0.85rem;
+  color: #121b30;
+  background: #edf3ff;
+  border-radius: 0.4rem;
+  font-weight: 700;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+}

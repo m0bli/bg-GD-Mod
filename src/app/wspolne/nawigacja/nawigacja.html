@@ -1,15 +1,15 @@
 <header class="pasek">
   <div class="pasek-srodek">
-    <a class="marka" routerLink="/" aria-label="BenchmarkGames — strona główna">
+    <a class="marka" routerLink="/" [attr.aria-label]="tl.t('BenchmarkGames — strona główna')">
       <span class="znak-marki">BG</span>
       <span class="nazwa-marki">BENCHMARK<small>GAMES</small></span>
     </a>
 
-    <nav aria-label="Główna nawigacja">
-      <a routerLink="/gry" routerLinkActive="aktywny">Gry</a>
-      <a routerLink="/statystyki" routerLinkActive="aktywny">Statystyki</a>
-      <a routerLink="/wyzwanie" routerLinkActive="aktywny">Wyzwanie dnia</a>
-      <a routerLink="/ustawienia" routerLinkActive="aktywny">Ustawienia</a>
+    <nav [attr.aria-label]="tl.t('Główna nawigacja')">
+      <a routerLink="/gry" routerLinkActive="aktywny">{{ tl.t("Gry") }}</a>
+      <a routerLink="/statystyki" routerLinkActive="aktywny">{{ tl.t("Statystyki") }}</a>
+      <a routerLink="/wyzwanie" routerLinkActive="aktywny">{{ tl.t("Wyzwanie dnia") }}</a>
+      <a routerLink="/ustawienia" routerLinkActive="aktywny">{{ tl.t("Ustawienia") }}</a>
     </nav>
   </div>
 </header>

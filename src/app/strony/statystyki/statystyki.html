@@ -1,18 +1,30 @@
 <app-nawigacja />
 <main class="podstrona">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">TWOJE WYNIKI</p><h1>Statystyki</h1>
-    <p>Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.</p>
+    <p class="nadtytul">{{ tl.t("TWOJE WYNIKI") }}</p><h1>{{ tl.t("Statystyki") }}</h1>
+    <p>{{ tl.t("Twoje rezultaty z minigierek i ukończone serie wyzwań. Dane zapisują się w tej przeglądarce — nie potrzebujesz konta.") }}</p>
   </header>
 
-  <section class="ksiega-statystyk" aria-label="Księga statystyk minigier">
+  <section class="filtr-okresu" [attr.aria-label]="tl.t('Zakres dat statystyk')">
+    <div class="filtr-opis">
+      <strong>{{ tl.t("Zakres wyników") }}</strong>
+      <small>{{ tl.t("Podsumowania, wykresy i historie minigierek") }}</small>
+    </div>
+    <div class="filtr-okresu-przyciski" role="group" [attr.aria-label]="tl.t('Wybierz zakres czasu')">
+      <button type="button" [class.aktywny]="zakresDat() === '7'" [attr.aria-pressed]="zakresDat() === '7'" (click)="wybierzZakresDat('7')">{{ tl.t("Ostatnie 7 dni") }}</button>
+      <button type="button" [class.aktywny]="zakresDat() === '30'" [attr.aria-pressed]="zakresDat() === '30'" (click)="wybierzZakresDat('30')">{{ tl.t("30 dni") }}</button>
+      <button type="button" [class.aktywny]="zakresDat() === 'all'" [attr.aria-pressed]="zakresDat() === 'all'" (click)="wybierzZakresDat('all')">{{ tl.t("Cała historia") }}</button>
+    </div>
+  </section>
+
+  <section class="ksiega-statystyk" [attr.aria-label]="tl.t('Księga statystyk minigier')">
     <div class="ksiega-uklad">
       <aside class="ksiega-notatka lewa">
-        <span class="notatka-etykieta">TWÓJ DZIENNIK</span>
+        <span class="notatka-etykieta">{{ tl.t("TWÓJ DZIENNIK") }}</span>
         <div class="notatka-rysunek">✎</div>
-        <h3>Małe kroki, duży progres.</h3>
-        <p>Każdy zapisany trening zostaje w tej księdze. Wracaj tutaj, żeby porównywać swoje wyniki.</p>
-        <div class="notatka-liczba"><strong>{{ liczbaProb() + wynikiPisania().length + wynikiCelnosci().length }}</strong><span>wszystkich treningów</span></div>
+        <h3>{{ tl.t("Małe kroki, duży progres.") }}</h3>
+        <p>{{ tl.t("Każdy zapisany trening zostaje w tej księdze. Wracaj tutaj, żeby porównywać swoje wyniki.") }}</p>
+        <div class="notatka-liczba"><strong>{{ liczbaWszystkichTreningow() }}</strong><span>{{ tl.t("wszystkich treningów") }}</span></div>
       </aside>
 
       <div class="ksiega-okladka">
@@ -21,60 +33,113 @@
           @if (aktywnaStrona() === 0) {
             <article class="strona-ksiegi strona-zawartosc">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-              <p class="nadtytul">KATEGORIA 01 / REFLEKS</p><h2>Czas reakcji</h2>
+              <p class="nadtytul">{{ tl.t("KATEGORIA 01 / REFLEKS") }}</p><h2>{{ tl.t("Czas reakcji") }}</h2>
               <div class="podsumowanie podsumowanie-ksiegi">
-                <article class="kafelek-stat"><span>Próby</span><strong>{{ liczbaProb() }}</strong><small>zapisane wyniki</small></article>
-                <article class="kafelek-stat wyróżniony"><span>Najlepszy czas</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>najkrótszy wynik</small></article>
-                <article class="kafelek-stat"><span>Średni czas</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>ze wszystkich prób</small></article>
-              </div><span class="numer-strony">01</span>
+                <article class="kafelek-stat"><span>{{ tl.t("Próby") }}</span><strong>{{ liczbaProb() }}</strong><small>{{ tl.t("zapisane wyniki") }}</small></article>
+                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Najlepszy czas") }}</span><strong>{{ najlepszyWynik() === null ? '—' : najlepszyWynik() + ' ms' }}</strong><small>{{ tl.t("najkrótszy wynik") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średni czas") }}</span><strong>{{ sredniWynik() === null ? '—' : sredniWynik() + ' ms' }}</strong><small>{{ tl.t("ze wszystkich prób") }}</small></article>
+              </div>
+              <section class="wykres-statystyk">
+                <div class="wykres-naglowek"><div><strong>{{ tl.t("Wykres czasu reakcji") }}</strong><small>{{ tl.t("Średni czas z każdej aktywnej daty · niżej oznacza szybciej") }}</small></div><span>{{ punktyWykresuReakcji().length }} {{ tl.t('dni') }}</span></div>
+                @if (punktyWykresuReakcji().length) {
+                  <svg viewBox="0 0 640 190" role="img" [attr.aria-label]="tl.t('Wykres czasu reakcji')">
+                    <line class="wykres-siatka" x1="24" y1="34" x2="616" y2="34" />
+                    <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
+                    <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
+                    <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuReakcji())" />
+                    @for (punkt of punktyWykresuReakcji(); track $index) {
+                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} ms · {{ punkt.liczbaProbek }} {{ tl.t('prób') }}</title></circle>
+                    }
+                  </svg>
+                  <div class="wykres-osie"><span>{{ punktyWykresuReakcji()[0].etykieta }}</span><span>{{ punktyWykresuReakcji()[punktyWykresuReakcji().length - 1].etykieta }}</span></div>
+                } @else {
+                  <p class="wykres-brak">{{ tl.t("Brak wyników w wybranym okresie. Zrób test, aby rozpocząć wykres.") }}</p>
+                }
+              </section>
+              <span class="numer-strony">01</span>
             </article>
           } @else if (aktywnaStrona() === 1) {
             <article class="strona-ksiegi strona-zawartosc">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-              <p class="nadtytul">KATEGORIA 02 / PISANIE</p><h2>Szybkość pisania</h2>
+              <p class="nadtytul">{{ tl.t("KATEGORIA 02 / PISANIE") }}</p><h2>{{ tl.t("Szybkość pisania") }}</h2>
               <div class="podsumowanie podsumowanie-ksiegi">
-                <article class="kafelek-stat"><span>Próby</span><strong>{{ wynikiPisania().length }}</strong><small>ukończone testy</small></article>
-                <article class="kafelek-stat wyróżniony"><span>Najlepsza prędkość</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>wynik netto</small></article>
-                <article class="kafelek-stat"><span>Średnia prędkość</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>z testów</small></article>
-                <article class="kafelek-stat"><span>Średnia dokładność</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>ze wszystkich testów</small></article>
-                <article class="kafelek-stat"><span>Wszystkie błędy</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>także poprawione</small></article>
-              </div><span class="numer-strony">02</span>
+                <article class="kafelek-stat"><span>{{ tl.t("Próby") }}</span><strong>{{ wynikiPisaniaWOkresie().length }}</strong><small>{{ tl.t("ukończone testy") }}</small></article>
+                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Najlepsza prędkość") }}</span><strong>{{ najlepszeWpm() === null ? '—' : najlepszeWpm() + ' WPM' }}</strong><small>{{ tl.t("wynik netto") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średnia prędkość") }}</span><strong>{{ srednieWpm() === null ? '—' : srednieWpm() + ' WPM' }}</strong><small>{{ tl.t("z testów") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średnia dokładność") }}</span><strong>{{ sredniaDokladnoscPisania() === null ? '—' : sredniaDokladnoscPisania() + '%' }}</strong><small>{{ tl.t("ze wszystkich testów") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Wszystkie błędy") }}</span><strong>{{ lacznaLiczbaBledowPisania() }}</strong><small>{{ tl.t("także poprawione") }}</small></article>
+              </div>
+              <section class="wykres-statystyk">
+                <div class="wykres-naglowek"><div><strong>{{ tl.t("Wykres szybkości pisania") }}</strong><small>{{ tl.t("Średnia liczba słów na minutę w danym dniu") }}</small></div><span>{{ punktyWykresuPisania().length }} {{ tl.t('dni') }}</span></div>
+                @if (punktyWykresuPisania().length) {
+                  <svg viewBox="0 0 640 190" role="img" [attr.aria-label]="tl.t('Wykres szybkości pisania')">
+                    <line class="wykres-siatka" x1="24" y1="34" x2="616" y2="34" />
+                    <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
+                    <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
+                    <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuPisania())" />
+                    @for (punkt of punktyWykresuPisania(); track $index) {
+                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} WPM · {{ punkt.liczbaProbek }} {{ tl.t('prób') }}</title></circle>
+                    }
+                  </svg>
+                  <div class="wykres-osie"><span>{{ punktyWykresuPisania()[0].etykieta }}</span><span>{{ punktyWykresuPisania()[punktyWykresuPisania().length - 1].etykieta }}</span></div>
+                } @else {
+                  <p class="wykres-brak">{{ tl.t("Brak wyników w wybranym okresie. Ukończ test pisania, aby rozpocząć wykres.") }}</p>
+                }
+              </section>
+              <span class="numer-strony">02</span>
             </article>
           } @else if (aktywnaStrona() === 2) {
             <article class="strona-ksiegi strona-zawartosc">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-              <p class="nadtytul">KATEGORIA 03 / PAMIĘĆ</p><h2>Trening pamięci</h2>
-              <div class="notatka-kategorii"><strong>Ta część księgi czeka na wyniki.</strong><p>Gdy minigry pamięci zostaną uruchomione, znajdziesz tutaj swoje rekordy, średnie wyniki i historię prób.</p><span>✎ Miejsce na kolejne statystyki</span></div>
+              <p class="nadtytul">{{ tl.t("KATEGORIA 03 / PAMIĘĆ") }}</p><h2>{{ tl.t("Trening pamięci") }}</h2>
+              <div class="notatka-kategorii"><strong>{{ tl.t("Ta część księgi czeka na wyniki.") }}</strong><p>{{ tl.t("Gdy minigry pamięci zostaną uruchomione, znajdziesz tutaj swoje rekordy, średnie wyniki i historię prób.") }}</p><span>{{ tl.t("✎ Miejsce na kolejne statystyki") }}</span></div>
               <span class="numer-strony">03</span>
             </article>
           } @else if (aktywnaStrona() === 3) {
             <article class="strona-ksiegi strona-zawartosc strona-celnosci">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-              <p class="nadtytul">KATEGORIA 04 / PRECYZJA</p><h2>Trener celności</h2>
-              <div class="wybor-trybu-ksiegi" role="group" aria-label="Wybierz tryb statystyk celności">
-                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'klasyczny'" (click)="wybierzTrybCelnosci('klasyczny')">Klasyczny</button>
-                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'precyzja'" (click)="wybierzTrybCelnosci('precyzja')">Precyzja</button>
-                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'ruchome'" (click)="wybierzTrybCelnosci('ruchome')">Ruchome cele</button>
+              <p class="nadtytul">{{ tl.t("KATEGORIA 04 / PRECYZJA") }}</p><h2>{{ tl.t("Trener celności") }}</h2>
+              <div class="wybor-trybu-ksiegi" role="group" [attr.aria-label]="tl.t('Wybierz tryb statystyk celności')">
+                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'klasyczny'" (click)="wybierzTrybCelnosci('klasyczny')">{{ tl.t("Klasyczny") }}</button>
+                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'precyzja'" (click)="wybierzTrybCelnosci('precyzja')">{{ tl.t("Precyzja") }}</button>
+                <button type="button" [class.aktywny]="wybranyTrybCelnosci() === 'ruchome'" (click)="wybierzTrybCelnosci('ruchome')">{{ tl.t("Ruchome cele") }}</button>
               </div>
-              <p class="tryb-ksiegi-podpis">Wyniki trybu: <strong>{{ etykietaTrybuCelnosci(wybranyTrybCelnosci()) }}</strong></p>
+              <p class="tryb-ksiegi-podpis">{{ tl.t('Wyniki trybu:') }} <strong>{{ tl.t(etykietaTrybuCelnosci(wybranyTrybCelnosci())) }}</strong></p>
               <div class="podsumowanie podsumowanie-ksiegi">
-                <article class="kafelek-stat"><span>Ukończone treningi</span><strong>{{ liczbaTreningowCelnosci() }}</strong><small>w wybranym trybie</small></article>
-                <article class="kafelek-stat wyróżniony"><span>Najlepszy wynik</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : najlepszyWynikCelnosci() }}</strong><small>zdobyte punkty</small></article>
-                <article class="kafelek-stat"><span>Średni wynik</span><strong>{{ sredniWynikCelnosci() === null ? '—' : sredniWynikCelnosci() }}</strong><small>punkty na trening</small></article>
-                <article class="kafelek-stat"><span>Średnia celność</span><strong>{{ sredniaDokladnoscCelnosci() === null ? '—' : sredniaDokladnoscCelnosci() + '%' }}</strong><small>trafienia względem pudeł</small></article>
-                <article class="kafelek-stat"><span>Średnia precyzja</span><strong>{{ sredniaPrecyzjaCelnosci() === null ? '—' : sredniaPrecyzjaCelnosci() + '%' }}</strong><small>trafienia blisko środka</small></article>
-                <article class="kafelek-stat"><span>Najlepsza seria</span><strong>{{ najlepszaSeriaCelnosci() === null ? '—' : najlepszaSeriaCelnosci() }}</strong><small>trafienia bez pudła</small></article>
-                <article class="kafelek-stat"><span>Łączne trafienia</span><strong>{{ lacznaLiczbaTrafienCelnosci() }}</strong><small>{{ lacznaLiczbaPudelCelnosci() }} pudeł w tym trybie</small></article>
-                <article class="kafelek-stat"><span>Średnio na cel</span><strong>{{ sredniCzasTrafieniaCelnosci() === null ? '—' : sredniCzasTrafieniaCelnosci() + ' ms' }}</strong><small>czas pomiędzy trafieniami</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Ukończone treningi") }}</span><strong>{{ liczbaTreningowCelnosci() }}</strong><small>{{ tl.t("w wybranym trybie") }}</small></article>
+                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Najlepszy wynik") }}</span><strong>{{ najlepszyWynikCelnosci() === null ? '—' : najlepszyWynikCelnosci() }}</strong><small>{{ tl.t("zdobyte punkty") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średni wynik") }}</span><strong>{{ sredniWynikCelnosci() === null ? '—' : sredniWynikCelnosci() }}</strong><small>{{ tl.t("punkty na trening") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średnia celność") }}</span><strong>{{ sredniaDokladnoscCelnosci() === null ? '—' : sredniaDokladnoscCelnosci() + '%' }}</strong><small>{{ tl.t("trafienia względem pudeł") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średnia precyzja") }}</span><strong>{{ sredniaPrecyzjaCelnosci() === null ? '—' : sredniaPrecyzjaCelnosci() + '%' }}</strong><small>{{ tl.t("trafienia blisko środka") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Najlepsza seria") }}</span><strong>{{ najlepszaSeriaCelnosci() === null ? '—' : najlepszaSeriaCelnosci() }}</strong><small>{{ tl.t("trafienia bez pudła") }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Łączne trafienia") }}</span><strong>{{ lacznaLiczbaTrafienCelnosci() }}</strong><small>{{ lacznaLiczbaPudelCelnosci() }} {{ tl.t('pudeł w tym trybie') }}</small></article>
+                <article class="kafelek-stat"><span>{{ tl.t("Średnio na cel") }}</span><strong>{{ sredniCzasTrafieniaCelnosci() === null ? '—' : sredniCzasTrafieniaCelnosci() + ' ms' }}</strong><small>{{ tl.t("czas pomiędzy trafieniami") }}</small></article>
               </div>
+              <section class="wykres-statystyk">
+                <div class="wykres-naglowek"><div><strong>{{ tl.t("Wykres punktów celności") }}</strong><small>{{ tl.t("Średni wynik treningu w wybranym trybie") }}</small></div><span>{{ punktyWykresuCelnosci().length }} {{ tl.t('dni') }}</span></div>
+                @if (punktyWykresuCelnosci().length) {
+                  <svg viewBox="0 0 640 190" role="img" [attr.aria-label]="tl.t('Wykres punktów celności')">
+                    <line class="wykres-siatka" x1="24" y1="34" x2="616" y2="34" />
+                    <line class="wykres-siatka" x1="24" y1="96" x2="616" y2="96" />
+                    <line class="wykres-siatka" x1="24" y1="160" x2="616" y2="160" />
+                    <polyline class="wykres-linia" [attr.points]="punktySvg(punktyWykresuCelnosci())" />
+                    @for (punkt of punktyWykresuCelnosci(); track $index) {
+                      <circle class="wykres-punkt" [attr.cx]="punkt.x" [attr.cy]="punkt.y" r="5"><title>{{ punkt.etykieta }} · {{ punkt.wartosc }} pkt · {{ punkt.liczbaProbek }} {{ tl.t('treningów') }}</title></circle>
+                    }
+                  </svg>
+                  <div class="wykres-osie"><span>{{ punktyWykresuCelnosci()[0].etykieta }}</span><span>{{ punktyWykresuCelnosci()[punktyWykresuCelnosci().length - 1].etykieta }}</span></div>
+                } @else {
+                  <p class="wykres-brak">{{ tl.t("Brak wyników w tym okresie dla wybranego trybu celności.") }}</p>
+                }
+              </section>
               <span class="numer-strony">04</span>
             </article>
           } @else {
             <article class="strona-ksiegi strona-zawartosc">
               <span class="ozdoba-ksiegi" aria-hidden="true">✦ · ✦ · ✦</span>
-              <p class="nadtytul">KATEGORIA 05 / WYZWANIE DNIA</p><h2>Dzisiejsza seria</h2>
+              <p class="nadtytul">{{ tl.t("KATEGORIA 05 / WYZWANIE DNIA") }}</p><h2>{{ tl.t("Dzisiejsza seria") }}</h2>
               <div class="podsumowanie podsumowanie-ksiegi">
-                <article class="kafelek-stat wyróżniony"><span>Nieudane podejścia</span><strong>{{ podejsciaDzisiaj().liczba === 0 ? 'PERFEKCYJNE!' : podejsciaDzisiaj().liczba }}</strong><small>{{ podejsciaDzisiaj().liczba === 0 ? 'bez żadnej porażki' : 'przed ukończeniem dzisiejszej serii' }}</small></article>
+                <article class="kafelek-stat wyróżniony"><span>{{ tl.t("Nieudane podejścia") }}</span><strong>{{ podejsciaDzisiaj().liczba === 0 ? 'PERFEKCYJNE!' : podejsciaDzisiaj().liczba }}</strong><small>{{ tl.t(podejsciaDzisiaj().liczba === 0 ? 'bez żadnej porażki' : 'przed ukończeniem dzisiejszej serii') }}</small></article>
               </div>
               <span class="numer-strony">05</span>
             </article>
@@ -83,89 +148,109 @@
       </div>
 
       <aside class="ksiega-notatka prawa">
-        <span class="notatka-etykieta">PODPOWIEDŹ</span>
+        <span class="notatka-etykieta">{{ tl.t("PODPOWIEDŹ") }}</span>
         <div class="notatka-rysunek">✦</div>
-        <h3>{{ aktualnaPodpowiedz().tytul }}</h3>
-        <p>{{ aktualnaPodpowiedz().tresc }}</p>
-        <a routerLink="/wyzwanie">Sprawdź dzisiejsze wyzwanie →</a>
+        <h3>{{ tl.t(aktualnaPodpowiedz().tytul) }}</h3>
+        <p>{{ tl.t(aktualnaPodpowiedz().tresc) }}</p>
+        <a routerLink="/wyzwanie">{{ tl.t("Sprawdź dzisiejsze wyzwanie →") }}</a>
       </aside>
     </div>
 
-    <nav class="nawigacja-ksiegi" aria-label="Strony księgi statystyk">
-      <button type="button" class="przycisk-ksiegi" (click)="poprzedniaStrona()" aria-label="Poprzednia strona">←</button>
+    <nav class="nawigacja-ksiegi" [attr.aria-label]="tl.t('Strony księgi statystyk')">
+      <button type="button" class="przycisk-ksiegi" (click)="poprzedniaStrona()" [attr.aria-label]="tl.t('Poprzednia strona')">←</button>
       <div class="kategorie-ksiegi">
-        <button type="button" [class.aktywna]="aktywnaStrona() === 0" (click)="ustawStrone(0)">Refleks</button>
-        <button type="button" [class.aktywna]="aktywnaStrona() === 1" (click)="ustawStrone(1)">Pisanie</button>
-        <button type="button" [class.aktywna]="aktywnaStrona() === 2" (click)="ustawStrone(2)">Pamięć</button>
-        <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">Celność</button>
-        <button type="button" [class.aktywna]="aktywnaStrona() === 4" (click)="ustawStrone(4)">Wyzwanie</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 0" (click)="ustawStrone(0)">{{ tl.t("Refleks") }}</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 1" (click)="ustawStrone(1)">{{ tl.t("Pisanie") }}</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 2" (click)="ustawStrone(2)">{{ tl.t("Pamięć") }}</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 3" (click)="ustawStrone(3)">{{ tl.t("Celność") }}</button>
+        <button type="button" [class.aktywna]="aktywnaStrona() === 4" (click)="ustawStrone(4)">{{ tl.t("Wyzwanie") }}</button>
       </div>
-      <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" aria-label="Następna strona">→</button>
+      <button type="button" class="przycisk-ksiegi" (click)="nastepnaStrona()" [attr.aria-label]="tl.t('Następna strona')">→</button>
     </nav>
-    <p class="licznik-stron">{{ aktywnaStrona() + 1 }} / {{ liczbaStron }} · przewijaj w dół, aby zobaczyć pozostałe statystyki</p>
+    <p class="licznik-stron">{{ aktywnaStrona() + 1 }} / {{ liczbaStron }} · {{ tl.t('przewijaj w dół, aby zobaczyć pozostałe statystyki') }}</p>
   </section>
 
   <section class="historia historia-wyzwan">
-    <div class="naglowek-historii"><div><p class="nadtytul">TWOJE SERIE</p><h2>Historia wyzwań dnia</h2></div><span class="licznik-historii">{{ historiaWyzwan().length }} zapisów</span></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("TWOJE SERIE") }}</p><h2>{{ tl.t("Historia wyzwań dnia") }}</h2></div><span class="licznik-historii">{{ historiaWyzwan().length }} {{ tl.t('zapisów') }}</span></div>
     @if (historiaWyzwan().length) {
       <div class="lista-historii-wyzwan">
         @for (wpis of historiaWyzwan(); track wpis.id) {
           <article class="wpis-wyzwania" [class.przypiety]="wpis.przypiete">
             <div class="wpis-wyzwania-gora">
               <div><span class="data-wpisu">{{ formatujDate(wpis.data) }}</span>
-                @if (wpis.przypiete) { <span class="etykieta-przypiety">★ PRZYPIĘTE</span> }
-                @if (wpis.testowe) { <span class="etykieta-testowe">TRYB TESTERA</span> }
+                @if (wpis.przypiete) { <span class="etykieta-przypiety">★ {{ tl.t('PRZYPIĘTE') }}</span> }
+                @if (wpis.testowe) { <span class="etykieta-testowe">{{ tl.t("TRYB TESTERA") }}</span> }
               </div>
-              <button type="button" class="przypnij" [attr.aria-label]="wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie'"
+              <button type="button" class="przypnij" [attr.aria-label]="tl.t(wpis.przypiete ? 'Odepnij wyzwanie' : 'Przypnij wyzwanie')"
                 (click)="przelaczPrzypiecie(wpis.id)">{{ wpis.przypiete ? '★ Odznacz' : '☆ Przypnij' }}</button>
             </div>
-            <strong class="liczba-gier">{{ wpis.liczbaGier }} minigier w serii</strong>
-            <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ nazwa }}</li> }</ol>
+            <strong class="liczba-gier">{{ wpis.liczbaGier }} {{ tl.t('minigier w serii') }}</strong>
+            <ol>@for (nazwa of wpis.nazwyGier; track $index) { <li>{{ tl.t(nazwa) }}</li> }</ol>
           </article>
         }
       </div>
     } @else {
-      <div class="pusta-historia"><span>✎</span><h3>Brak ukończonych wyzwań</h3><p>Gdy ukończysz dzienną serię, pojawi się tutaj.</p><a routerLink="/wyzwanie">Przejdź do wyzwania dnia →</a></div>
+      <div class="pusta-historia"><span>✎</span><h3>{{ tl.t("Brak ukończonych wyzwań") }}</h3><p>{{ tl.t("Gdy ukończysz dzienną serię, pojawi się tutaj.") }}</p><a routerLink="/wyzwanie">{{ tl.t("Przejdź do wyzwania dnia →") }}</a></div>
     }
   </section>
 
   <section class="historia historia-wynikow">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia czasu reakcji</h2></div><a routerLink="/gra/czas-reakcji">Zagraj ponownie →</a></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("OSTATNIE POMIARY") }}</p><h2>{{ tl.t("Historia czasu reakcji") }}</h2></div><a routerLink="/gra/czas-reakcji">{{ tl.t("Zagraj ponownie →") }}</a></div>
     @if (ostatnieWyniki().length > 0) {
-      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Czas reakcji</th><th>Ocena</th></tr></thead><tbody>
+      <div class="tabela-przewijana"><table><thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Czas reakcji") }}</th><th>{{ tl.t("Ocena") }}</th></tr></thead><tbody>
         @for (wynik of ostatnieWyniki(); track wynik.data) {
           <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.czas }} ms</td>
-            <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba' }}</span></td></tr>
+            <td><span [class.szybko]="wynik.czas <= 250" [class.normalnie]="wynik.czas > 250 && wynik.czas <= 400">{{ tl.t(wynik.czas <= 250 ? 'Bardzo szybko' : wynik.czas <= 400 ? 'Dobry wynik' : 'Kolejna próba') }}</span></td></tr>
         }
       </tbody></table></div>
     } @else {
-      <div class="pusta-historia"><span>◷</span><h3>Nie ma jeszcze wyników</h3><p>Wykonaj pierwszą próbę w teście czasu reakcji.</p><a routerLink="/gra/czas-reakcji">Uruchom test czasu reakcji →</a></div>
+      <div class="pusta-historia"><span>◷</span><h3>{{ tl.t("Nie ma jeszcze wyników") }}</h3><p>{{ tl.t("Wykonaj pierwszą próbę w teście czasu reakcji.") }}</p><a routerLink="/gra/czas-reakcji">{{ tl.t("Uruchom test czasu reakcji →") }}</a></div>
     }
   </section>
 
   <section class="historia historia-wynikow">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia szybkości pisania</h2></div><a routerLink="/gra/szybkosc-pisania">Zagraj ponownie →</a></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("OSTATNIE POMIARY") }}</p><h2>{{ tl.t("Historia szybkości pisania") }}</h2></div><a routerLink="/gra/szybkosc-pisania">{{ tl.t("Zagraj ponownie →") }}</a></div>
     @if (ostatniePisanie().length > 0) {
-      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Prędkość netto</th><th>Dokładność</th><th>Błędy</th><th>Długość</th></tr></thead><tbody>
+      <div class="tabela-przewijana"><table><thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Prędkość netto") }}</th><th>{{ tl.t("Dokładność") }}</th><th>{{ tl.t("Błędy") }}</th><th>{{ tl.t("Długość") }}</th></tr></thead><tbody>
         @for (wynik of ostatniePisanie(); track wynik.data) {
-          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.wpm }} WPM</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.bledy }}</td><td>{{ etykietaDlugosci(wynik.dlugosc) }}</td></tr>
+          <tr><td>{{ formatujDate(wynik.data) }}</td><td class="czas">{{ wynik.wpm }} WPM</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.bledy }}</td><td>{{ tl.t(etykietaDlugosci(wynik.dlugosc)) }}</td></tr>
         }
       </tbody></table></div>
     } @else {
-      <div class="pusta-historia"><span>⌨</span><h3>Nie ma jeszcze wyników pisania</h3><p>Ukończ test szybkości pisania, aby zapisać wynik.</p><a routerLink="/gra/szybkosc-pisania">Uruchom test pisania →</a></div>
+      <div class="pusta-historia"><span>⌨</span><h3>{{ tl.t("Nie ma jeszcze wyników pisania") }}</h3><p>{{ tl.t("Ukończ test szybkości pisania, aby zapisać wynik.") }}</p><a routerLink="/gra/szybkosc-pisania">{{ tl.t("Uruchom test pisania →") }}</a></div>
     }
   </section>
   <section class="historia historia-wynikow">
-    <div class="naglowek-historii"><div><p class="nadtytul">OSTATNIE POMIARY</p><h2>Historia celności · {{ etykietaTrybuCelnosci(wybranyTrybCelnosci()) }}</h2></div><a routerLink="/gra/trener-celnosci">Zagraj ponownie →</a></div>
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("OSTATNIE POMIARY") }}</p><h2>{{ tl.t("Historia celności") }} · {{ etykietaTrybuCelnosci(wybranyTrybCelnosci()) }}</h2></div><a routerLink="/gra/trener-celnosci">{{ tl.t("Zagraj ponownie →") }}</a></div>
     @if (ostatnieCelnosci().length > 0) {
-      <div class="tabela-przewijana"><table><thead><tr><th>Data</th><th>Tryb</th><th>Punkty</th><th>Celność</th><th>Trafienia</th><th>Pudła</th><th>Seria</th><th>Średnio na cel</th></tr></thead><tbody>
+      <div class="tabela-przewijana"><table><thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Tryb") }}</th><th>{{ tl.t("Punkty") }}</th><th>{{ tl.t("Celność") }}</th><th>{{ tl.t("Trafienia") }}</th><th>{{ tl.t("Pudła") }}</th><th>{{ tl.t("Seria") }}</th><th>{{ tl.t("Średnio na cel") }}</th></tr></thead><tbody>
         @for (wynik of ostatnieCelnosci(); track wynik.data) {
           <tr><td>{{ formatujDate(wynik.data) }}</td><td>{{ etykietaTrybuCelnosci(wynik.tryb) }}</td><td class="czas">{{ wynik.punkty }}</td><td>{{ wynik.dokladnosc }}%</td><td>{{ wynik.trafienia }}</td><td>{{ wynik.pudla }}</td><td>{{ wynik.najlepszaSeria }}</td><td>{{ wynik.sredniCzasTrafieniaMs }} ms</td></tr>
         }
       </tbody></table></div>
     } @else {
-      <div class="pusta-historia"><span>⌖</span><h3>Nie ma jeszcze wyników celności</h3><p>Ukończ pierwszy trening, aby zapisać punkty, celność i najlepszą serię.</p><a routerLink="/gra/trener-celnosci">Uruchom Trenera celności →</a></div>
+      <div class="pusta-historia"><span>⌖</span><h3>{{ tl.t("Nie ma jeszcze wyników celności") }}</h3><p>{{ tl.t("Ukończ pierwszy trening, aby zapisać punkty, celność i najlepszą serię.") }}</p><a routerLink="/gra/trener-celnosci">{{ tl.t("Uruchom Trenera celności →") }}</a></div>
     }
   </section>
-  <p class="informacja-o-danych">Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.</p>
+  <section class="historia historia-wynikow">
+    <div class="naglowek-historii"><div><p class="nadtytul">{{ tl.t("MINIGRY") }}</p><h2>{{ tl.t("Historia pozostałych minigier") }}</h2></div><span class="licznik-historii">{{ ostatnieMinigry().length }} {{ tl.t('zapisów') }}</span></div>
+    @if (ostatnieMinigry().length > 0) {
+      <div class="tabela-przewijana"><table>
+        <thead><tr><th>{{ tl.t("Data") }}</th><th>{{ tl.t("Gra") }}</th><th>{{ tl.t("Punkty") }}</th><th>{{ tl.t("Status") }}</th></tr></thead>
+        <tbody>
+          @for (wynik of ostatnieMinigry(); track wynik.data + wynik.slug) {
+            <tr>
+              <td>{{ formatujDate(wynik.data) }}</td>
+              <td>{{ etykietaMinigry(wynik.slug) }}</td>
+              <td class="czas">{{ wynik.punkty }}</td>
+              <td>{{ tl.t(wynik.sukces ? "Ukończono" : "Nie udało się") }}</td>
+            </tr>
+          }
+        </tbody>
+      </table></div>
+    } @else {
+      <div class="pusta-historia"><span>✦</span><h3>{{ tl.t("Brak wyników z pozostałych minigier") }}</h3><p>{{ tl.t("Ukończ minigrę, a jej wynik pojawi się tutaj.") }}</p><a routerLink="/gry">{{ tl.t("Przejdź do katalogu gier →") }}</a></div>
+    }
+  </section>
+  <p class="informacja-o-danych">{{ tl.t("Dane są przechowywane lokalnie w pamięci przeglądarki. Wyczyszczenie danych witryny może usunąć historię.") }}</p>
 </main>

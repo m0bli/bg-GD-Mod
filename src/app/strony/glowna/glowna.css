@@ -117,3 +117,9 @@
 .dolny-pasek>a{font-family:'Patrick Hand',cursive;font-size:21px;font-weight:700}
 .dolny-pasek>a span{font-size:23px}
 @media(prefers-reduced-motion:reduce){.siatka-gier{transition:none}}
+
+/* Zeszyt: linie, margines i karteczka przyklejona taśmą */
+.hero { background: linear-gradient(90deg, transparent 27px, rgb(220 70 80 / .45) 27px 29px, transparent 29px), repeating-linear-gradient(transparent 0 31px, rgb(70 120 200 / .18) 31px 32px); padding-left: 48px; }
+.karta-dnia { position: relative; rotate: 1.5deg; }
+.karta-dnia::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; translate: -50% 0; rotate: -4deg; background: rgb(240 215 130 / .75); }
+@media (max-width: 600px) { .hero { padding-left: 40px; } .karta-dnia { rotate: none; } }

@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, inject, signal, computed } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges, inject, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { WynikiService, type TrybCelnosci } from '../../../uslugi/wyniki.service';
+import { JezykService } from '../../../uslugi/jezyk.service';
 
 type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
 
@@ -11,13 +12,20 @@ type StanTreningu = 'start' | 'odliczanie' | 'gra' | 'wynik';
   templateUrl: './trener-celnosci.html',
   styleUrl: './trener-celnosci.css'
 })
-export class TrenerCelnosci implements OnDestroy {
+export class TrenerCelnosci implements OnChanges, OnDestroy {
+  readonly tl = inject(JezykService);
   private readonly wynikiService = inject(WynikiService);
 
   @Output() zaliczono = new EventEmitter<void>();
   @Output() niezaliczono = new EventEmitter<void>();
 
   @Input() trybWyzwania = false;
+  @Input() powiekszony = false;
+  @Input() wariantWyzwania = 'celnosc-standard';
+  @Input() wymaganeTrafienia = 10;
+  @Input() limitCzasuWyzwania = 45;
+  @Input() dopuszczalnePudla = 2;
+  @Input() restartToken = 0;
   readonly tryb = signal<TrybCelnosci>('klasyczny');
   readonly stan = signal<StanTreningu>('start');
   readonly odliczanie = signal(3);
@@ -30,9 +38,12 @@ export class TrenerCelnosci implements OnDestroy {
   readonly precyzjaSuma = signal(0);
   readonly celX = signal(50);
   readonly celY = signal(50);
-  readonly celRozmiar = computed(() => this.trybWyzwania
-    ? Math.max(30, 70 - this.trafienia() * 4.4)
-    : this.tryb() === 'precyzja' ? 30 : this.tryb() === 'ruchome' ? 44 : 52);
+  readonly celRozmiar = computed(() => {
+    if (!this.trybWyzwania) return this.tryb() === 'precyzja' ? 30 : this.tryb() === 'ruchome' ? 44 : 52;
+    const min = this.wariantWyzwania === 'celnosc-male-cele' ? 22 : 30;
+    const start = this.wariantWyzwania === 'celnosc-male-cele' ? 42 : 70;
+    return Math.max(min, start - this.trafienia() * (start - min) / Math.max(1, this.wymaganeTrafienia));
+  });
   readonly dokladnosc = computed(() => {
     const wszystkie = this.trafienia() + this.pudla();
     return wszystkie ? Math.round(this.trafienia() / wszystkie * 100) : 0;
@@ -46,7 +57,7 @@ export class TrenerCelnosci implements OnDestroy {
     precyzja: 'Precyzja',
     ruchome: 'Ruchome cele'
   })[this.tryb()]);
-  readonly postepWyzwania = computed(() => Math.min(100, Math.round(this.trafienia() / 10 * 100)));
+  readonly postepWyzwania = computed(() => Math.min(100, Math.round(this.trafienia() / Math.max(1, this.wymaganeTrafienia) * 100)));
   readonly sukcesWyzwania = signal(false);
 
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -59,6 +70,13 @@ export class TrenerCelnosci implements OnDestroy {
   private sumaCzasowTrafien = 0;
   private zapisanoWynik = false;
   private wyslanoWynikWyzwania = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['restartToken'] || changes['restartToken'].firstChange) return;
+    this.wyczyscTimery();
+    this.wyczyscWynik();
+    this.stan.set('start');
+  }
 
   ngOnDestroy(): void {
     this.wyczyscTimery();
@@ -84,10 +102,17 @@ export class TrenerCelnosci implements OnDestroy {
     }, 1000);
   }
 
+  zablokujAktywacjeKlawiszem(event: KeyboardEvent): void {
+    if (event.code === 'Space' || event.code === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }
+
   trafCel(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
-    if (this.stan() !== 'gra') return;
+    if (event.detail === 0 || this.stan() !== 'gra') return;
 
     const cel = event.currentTarget as HTMLButtonElement;
     const prostokat = cel.getBoundingClientRect();
@@ -110,7 +135,7 @@ export class TrenerCelnosci implements OnDestroy {
     this.precyzjaSuma.update(v => v + jakBliskoSrodka);
     this.punkty.update(v => v + bonus);
 
-    if (this.trybWyzwania && this.trafienia() >= 10) {
+    if (this.trybWyzwania && this.trafienia() >= this.wymaganeTrafienia) {
       this.zakoncz(true);
       return;
     }
@@ -121,7 +146,7 @@ export class TrenerCelnosci implements OnDestroy {
     if (this.stan() !== 'gra') return;
     this.pudla.update(v => v + 1);
     this.seria.set(0);
-    if (this.trybWyzwania && this.pudla() >= 3) this.zakoncz(false);
+    if (this.trybWyzwania && this.pudla() > this.dopuszczalnePudla) this.zakoncz(false);
   }
 
   zagrajPonownie(): void {
@@ -142,7 +167,7 @@ export class TrenerCelnosci implements OnDestroy {
     this.stan.set('gra');
     this.startGry = performance.now();
     this.ostatnieTrafienie = 0;
-    const limit = this.trybWyzwania ? 45 : 30;
+    const limit = this.trybWyzwania ? this.limitCzasuWyzwania : 30;
     this.czasPozostaly.set(limit);
     this.timer = setInterval(() => {
       const uplynelo = (performance.now() - this.startGry) / 1000;
@@ -218,7 +243,7 @@ export class TrenerCelnosci implements OnDestroy {
     this.najlepszaSeria.set(0);
     this.precyzjaSuma.set(0);
     this.sumaCzasowTrafien = 0;
-    this.czasPozostaly.set(this.trybWyzwania ? 45 : 30);
+    this.czasPozostaly.set(this.trybWyzwania ? this.limitCzasuWyzwania : 30);
     this.odliczanie.set(3);
     this.sukcesWyzwania.set(false);
     this.zapisanoWynik = false;

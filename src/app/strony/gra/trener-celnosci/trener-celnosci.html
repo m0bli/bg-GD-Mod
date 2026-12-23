@@ -1,88 +1,89 @@
-<section class="obszar-gry trener-celnosci" [class.wyzwanie-tryb]="trybWyzwania">
+<section class="obszar-gry trener-celnosci" [class.wyzwanie-tryb]="trybWyzwania" [class.powiekszony-tryb]="powiekszony">
   <header class="naglowek-gry">
-    <p class="nadtytul">{{ trybWyzwania ? 'WYZWANIE DNIA / PRECYZJA' : 'TRENING MYSZKI / 03' }}</p>
-    <h1>Trener celności</h1>
-    <p>{{ trybWyzwania ? 'Traf 10 celów, które po każdym trafieniu stają się mniejsze. Masz 45 sekund i tylko 2 dozwolone pudła.' : 'Ćwicz szybkość i precyzję ruchów myszką. Trafiaj bliżej środka, buduj serie i porównuj wyniki kolejnych treningów.' }}</p>
+    <p class="nadtytul">{{ tl.t(trybWyzwania ? 'WYZWANIE DNIA / PRECYZJA' : 'TRENING MYSZKI / 03') }}</p>
+    <h1>{{ tl.t("Trener celności") }}</h1>
+    <p>{{ tl.t(trybWyzwania ? 'Traf wymagany zestaw celów w wyznaczonym czasie. Liczba pudeł jest ograniczona.' : 'Ćwicz szybkość i precyzję ruchów myszką. Trafiaj bliżej środka, buduj serie i porównuj wyniki kolejnych treningów.') }}</p>
   </header>
 
   @if (stan() === 'start') {
     @if (!trybWyzwania) {
-      <div class="tryby-celnosci" role="group" aria-label="Wybór trybu treningu">
+      <div class="tryby-celnosci" role="group" [attr.aria-label]="tl.t('Wybór trybu treningu')">
         <button type="button" [class.aktywny]="tryb() === 'klasyczny'" (click)="wybierzTryb('klasyczny')">
-          <span class="ikona-trybu">◎</span><strong>Klasyczny</strong><small>30 sekund · cele średniej wielkości</small>
+          <span class="ikona-trybu">◎</span><strong>{{ tl.t("Klasyczny") }}</strong><small>{{ tl.t("30 sekund · cele średniej wielkości") }}</small>
         </button>
         <button type="button" [class.aktywny]="tryb() === 'precyzja'" (click)="wybierzTryb('precyzja')">
-          <span class="ikona-trybu">⌖</span><strong>Precyzja</strong><small>30 sekund · małe cele</small>
+          <span class="ikona-trybu">⌖</span><strong>{{ tl.t("Precyzja") }}</strong><small>{{ tl.t("30 sekund · małe cele") }}</small>
         </button>
         <button type="button" [class.aktywny]="tryb() === 'ruchome'" (click)="wybierzTryb('ruchome')">
-          <span class="ikona-trybu">✧</span><strong>Ruchome cele</strong><small>30 sekund · cel stale zmienia pozycję</small>
+          <span class="ikona-trybu">✧</span><strong>{{ tl.t("Ruchome cele") }}</strong><small>{{ tl.t("30 sekund · cel stale zmienia pozycję") }}</small>
         </button>
       </div>
       <div class="zasady-celnosci">
-        <span>+100 pkt za trafienie</span><span>+bonus za celność</span><span>+bonus za serię</span>
+        <span>{{ tl.t("+100 pkt za trafienie") }}</span><span>{{ tl.t("+bonus za celność") }}</span><span>{{ tl.t("+bonus za serię") }}</span>
       </div>
     } @else {
       <div class="zasady-wyzwania">
-        <strong>CEL: 10 TRAFIEŃ</strong>
-        <span>45 sekund · 3. pudło kończy próbę</span>
-        <small>Po każdym trafieniu cel zmniejsza się, więc kolejne są trudniejsze.</small>
+        <strong>{{ tl.t("CEL") }}: {{ wymaganeTrafienia }}</strong>
+        <span>{{ limitCzasuWyzwania }} s · {{ tl.t("Dopuszczalne pudła") }}: {{ dopuszczalnePudla }}</span>
+        <small>{{ tl.t("Po każdym trafieniu cel zmniejsza się, więc kolejne są trudniejsze.") }}</small>
       </div>
     }
-    <button type="button" class="przycisk start-celnosci" (click)="rozpocznij()">Rozpocznij {{ trybWyzwania ? 'wyzwanie' : 'trening' }} →</button>
+    <button type="button" class="przycisk start-celnosci" (click)="rozpocznij()">{{ tl.t(trybWyzwania ? 'Rozpocznij wyzwanie' : 'Rozpocznij trening') }} →</button>
   } @else if (stan() === 'odliczanie') {
     <div class="odliczanie-celnosci" aria-live="assertive">
-      <span>PRZYGOTUJ SIĘ</span><strong>{{ odliczanie() }}</strong><small>Ustaw kursor w pobliżu planszy</small>
+      <span>{{ tl.t("PRZYGOTUJ SIĘ") }}</span><strong>{{ odliczanie() }}</strong><small>{{ tl.t("Ustaw kursor w pobliżu planszy") }}</small>
     </div>
   } @else if (stan() === 'gra') {
-    <div class="wyniki-biezace">
-      <div><span>CZAS</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
-      <div><span>PUNKTY</span><strong>{{ punkty() }}</strong></div>
-      <div><span>TRAFIENIA</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / 10' : '' }}</strong></div>
-      <div><span>CELNOŚĆ</span><strong>{{ dokladnosc() }}%</strong></div>
-      <div><span>SERIA</span><strong>{{ seria() }}×</strong></div>
-      <div><span>PUDŁA</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / 2' : '' }}</strong></div>
-    </div>
-    @if (trybWyzwania) {
+        @if (trybWyzwania) {
       <div class="postep-celnosci"><span [style.width.%]="postepWyzwania()"></span></div>
     }
     <div class="plansza-celnosci" [class.ruchome]="!trybWyzwania && tryb() === 'ruchome'"
-      [class.wyzwanie]="trybWyzwania" (click)="pudlo()" aria-label="Plansza treningowa. Kliknięcie poza celem oznacza pudło.">
-      <span class="podpis-planszy">{{ trybWyzwania ? 'TRAFIAJ W KOLEJNE, CORAZ MNIEJSZE CELE' : tryb() === 'ruchome' ? 'ŚLEDŹ PORUSZAJĄCY SIĘ CEL' : 'KLIKNIJ W ŚRODEK CELU' }}</span>
+      [class.wyzwanie]="trybWyzwania" (click)="pudlo()" [attr.aria-label]="tl.t('Plansza treningowa. Kliknięcie poza celem oznacza pudło.')">
+      <span class="podpis-planszy">{{ tl.t(trybWyzwania ? 'TRAFIAJ W KOLEJNE, CORAZ MNIEJSZE CELE' : tryb() === 'ruchome' ? 'ŚLEDŹ PORUSZAJĄCY SIĘ CEL' : 'KLIKNIJ W ŚRODEK CELU') }}</span>
       <button type="button" class="cel-celnosci" [style.left.%]="celX()" [style.top.%]="celY()"
-        [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)"
-        aria-label="Traf cel"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
+        [style.width.px]="celRozmiar()" [style.height.px]="celRozmiar()" (click)="trafCel($event)" (keydown)="zablokujAktywacjeKlawiszem($event)"
+        tabindex="-1" draggable="false" [attr.aria-label]="tl.t('Traf cel')"><span class="cel-rdzen"></span><span class="cel-punkt"></span></button>
     </div>
-    <p class="podpowiedz-planszy">Kliknięcie poza okręgiem liczy się jako pudło. Trafienie bliżej środka daje więcej punktów.</p>
+    <div class="wyniki-biezace" [attr.aria-label]="tl.t('Bieżące statystyki')">
+      <div><span>{{ tl.t("CZAS") }}</span><strong>{{ czasPozostaly().toFixed(1) }} s</strong></div>
+      <div><span>{{ tl.t("PUNKTY") }}</span><strong>{{ punkty() }}</strong></div>
+      <div><span>{{ tl.t("TRAFIENIA") }}</span><strong>{{ trafienia() }}{{ trybWyzwania ? ' / ' + wymaganeTrafienia : '' }}</strong></div>
+      <div><span>{{ tl.t("CELNOŚĆ") }}</span><strong>{{ dokladnosc() }}%</strong></div>
+      <div><span>{{ tl.t("SERIA") }}</span><strong>{{ seria() }}×</strong></div>
+      <div><span>{{ tl.t("PUDŁA") }}</span><strong>{{ pudla() }}{{ trybWyzwania ? ' / ' + dopuszczalnePudla : '' }}</strong></div>
+    </div>
+
+    <p class="podpowiedz-planszy">{{ tl.t("Kliknięcie poza okręgiem liczy się jako pudło. Trafienie bliżej środka daje więcej punktów.") }}</p>
   } @else {
     <div class="podsumowanie-celnosci" aria-live="polite">
-      <span class="wynik-znacznik">{{ trybWyzwania ? (sukcesWyzwania() ? 'WYZWANIE ZALICZONE' : 'NIEUDANA PRÓBA') : 'TRENING ZAKOŃCZONY' }}</span>
-      <h2>{{ trybWyzwania ? (sukcesWyzwania() ? 'Świetna celność!' : 'Tym razem się nie udało') : 'Wynik treningu' }}</h2>
+      <span class="wynik-znacznik">{{ tl.t(trybWyzwania ? (sukcesWyzwania() ? 'WYZWANIE ZALICZONE' : 'NIEUDANA PRÓBA') : 'TRENING ZAKOŃCZONY') }}</span>
+      <h2>{{ tl.t(trybWyzwania ? (sukcesWyzwania() ? 'Świetna celność!' : 'Tym razem się nie udało') : 'Wynik treningu') }}</h2>
       @if (trybWyzwania) {
-        <p>{{ sukcesWyzwania() ? 'Trafiono wszystkie 10 malejących celów.' : 'Nie udało się trafić 10 celów przed końcem czasu lub przed trzecim pudłem.' }}</p>
+        <p>{{ tl.t(sukcesWyzwania() ? 'Trafiono wszystkie wymagane cele.' : 'Nie udało się trafić wymaganej liczby celów w wyznaczonym czasie lub limicie pudeł.') }}</p>
       }
       <div class="wynik-podsumowania">
-        <div><strong>{{ punkty() }}</strong><span>Punkty</span></div>
-        <div><strong>{{ trafienia() }}</strong><span>Trafienia</span></div>
-        <div><strong>{{ dokladnosc() }}%</strong><span>Celność</span></div>
-        <div><strong>{{ najlepszaSeria() }}</strong><span>Najlepsza seria</span></div>
-        <div><strong>{{ sredniaPrecyzja() }}%</strong><span>Średnia precyzja</span></div>
-        <div><strong>{{ sredniCzasTrafienia() }} ms</strong><span>Średnio na cel</span></div>
-        <div><strong>{{ pudla() }}</strong><span>Pudła</span></div>
+        <div><strong>{{ punkty() }}</strong><span>{{ tl.t("Punkty") }}</span></div>
+        <div><strong>{{ trafienia() }}</strong><span>{{ tl.t("Trafienia") }}</span></div>
+        <div><strong>{{ dokladnosc() }}%</strong><span>{{ tl.t("Celność") }}</span></div>
+        <div><strong>{{ najlepszaSeria() }}</strong><span>{{ tl.t("Najlepsza seria") }}</span></div>
+        <div><strong>{{ sredniaPrecyzja() }}%</strong><span>{{ tl.t("Średnia precyzja") }}</span></div>
+        <div><strong>{{ sredniCzasTrafienia() }} ms</strong><span>{{ tl.t("Średnio na cel") }}</span></div>
+        <div><strong>{{ pudla() }}</strong><span>{{ tl.t("Pudła") }}</span></div>
       </div>
       @if (!trybWyzwania) {
         <div class="przyciski-wyniku">
-          <button type="button" class="przycisk" (click)="zagrajPonownie()">Jeszcze jeden trening ↻</button>
-          <button type="button" class="przycisk przycisk-jasny" (click)="zmienTryb()">Zmień tryb</button>
-          <a class="link-statystyki" routerLink="/statystyki">Zobacz statystyki →</a>
+          <button type="button" class="przycisk" (click)="zagrajPonownie()">{{ tl.t("Jeszcze jeden trening ↻") }}</button>
+          <button type="button" class="przycisk przycisk-jasny" (click)="zmienTryb()">{{ tl.t("Zmień tryb") }}</button>
+          <a class="link-statystyki" routerLink="/statystyki">{{ tl.t("Zobacz statystyki →") }}</a>
         </div>
       }
     </div>
   }
   <div class="instrukcja">
     @if (trybWyzwania) {
-      <span>1. Traf w 10 celów</span><span>2. Unikaj trzech pudeł</span><span>3. Każdy cel jest mniejszy od poprzedniego</span>
+      <span>{{ tl.t("1. Traf w wymagane cele") }}</span><span>{{ tl.t("2. Nie przekrocz limitu pudeł") }}</span><span>{{ tl.t("3. Każdy cel jest mniejszy od poprzedniego") }}</span>
     } @else {
-      <span>1. Kliknij rozpoczęcie treningu</span><span>2. Trafiaj w kolejne cele</span><span>3. Celuj bliżej środka, aby zdobywać bonusy</span>
+      <span>{{ tl.t("1. Kliknij rozpoczęcie treningu") }}</span><span>{{ tl.t("2. Trafiaj w kolejne cele") }}</span><span>{{ tl.t("3. Celuj bliżej środka, aby zdobywać bonusy") }}</span>
     }
   </div>
 </section>

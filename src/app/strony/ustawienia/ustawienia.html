@@ -1,23 +1,80 @@
 <app-nawigacja />
 <main class="podstrona ustawienia-strona">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">DOSTOSUJ BENCHMARKGAMES</p>
-    <h1>Ustawienia</h1>
-    <p>Zmień wygląd strony i sposób prezentowania animacji. Ustawienia zapisują się automatycznie w tej przeglądarce.</p>
+    <p class="nadtytul">{{ tl.t('DOSTOSUJ BENCHMARKGAMES') }}</p>
+    <h1>{{ tl.t('Ustawienia') }}</h1>
+    <p>{{ tl.t('Zmień wygląd strony i sposób prezentowania animacji. Ustawienia zapisują się automatycznie w tej przeglądarce.') }}</p>
   </header>
+
+
+  <section class="ustawienia-sekcja sekcja-jezyka" aria-labelledby="jezyk-tytul">
+    <div class="ustawienia-sekcja-naglowek">
+      <span class="ustawienia-ikona">◎</span>
+      <div>
+        <p class="nadtytul">{{ tl.t('JĘZYK APLIKACJI') }}</p>
+        <h2 id="jezyk-tytul">{{ tl.t('Język') }}</h2>
+      </div>
+    </div>
+    <p class="opis-jezyka">{{ tl.t('Wybierz język interfejsu. Zmiana działa od razu i zapisuje się na tym urządzeniu.') }}</p>
+    <div class="mapa-jezykow-naglowek">
+      <div><span class="etykieta-mapki">{{ tl.t('PANEL JĘZYKOWY') }}</span><strong>{{ tl.t('Wybierz język na mapie') }}</strong></div>
+      <small>{{ tl.t('Najedź na znacznik, aby zobaczyć język. Kliknij, aby go wybrać.') }}</small>
+    </div>
+    <div class="mapa-jezykow" [attr.aria-label]="tl.t('Wybierz język na mapie')">
+      <img class="sylwetka-swiata" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/BlankMap-World-Sovereign_Nations.svg" [alt]="tl.t('Mapa świata z granicami państw')" loading="lazy" decoding="async" />
+      @for (opcja of tl.opcje; track opcja.kod) {
+        <button type="button" class="znacznik-jezyka"
+          [class.aktywny]="tl.jezyk() === opcja.kod"
+          [class.podglad]="podswietlonyJezyk() === opcja.kod"
+          [style.left.%]="pozycjeMapy[opcja.kod].x"
+          [style.top.%]="pozycjeMapy[opcja.kod].y"
+          (mouseenter)="podgladJezyka(opcja.kod)" (mouseleave)="podgladJezyka(null)"
+          (focus)="podgladJezyka(opcja.kod)" (blur)="podgladJezyka(null)"
+          (click)="wybierzJezyk(opcja.kod)"
+          [attr.aria-label]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)" [attr.title]="opcja.nazwaOjczysta + ' — ' + tl.t(opcja.region)">
+          <span>{{ opcja.flaga }}</span>
+        </button>
+      }
+    </div>
+    <p class="zrodlo-mapy">{{ tl.t('Źródło mapy') }}: <a href="https://commons.wikimedia.org/wiki/File:BlankMap-World-Sovereign_Nations.svg" target="_blank" rel="noopener noreferrer">RedGolpe / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+    <div class="podglad-jezyka">
+      <div class="podglad-flaga">{{ opcjaPodgladu().flaga }}</div>
+      <div><small>{{ tl.t('Wybrany język') }}</small><strong>{{ opcjaPodgladu().nazwaOjczysta }}</strong><span>{{ tl.t(opcjaPodgladu().region) }}</span></div>
+      @if (tl.jezyk() === opcjaPodgladu().kod) {
+        <span class="jezyk-status">✓ {{ tl.t('Aktywny') }}</span>
+      } @else {
+        <button type="button" (click)="wybierzJezyk(opcjaPodgladu().kod)">{{ tl.t('Wybierz język') }}</button>
+      }
+    </div>
+    <div class="lista-jezykow">
+      <p class="etykieta-mapki">{{ tl.t('Dostępne języki') }}</p>
+      <div class="kafelki-jezykow">
+        @for (opcja of tl.opcje; track opcja.kod) {
+          <button type="button" class="kafelek-jezyka" [class.aktywny]="tl.jezyk() === opcja.kod"
+            (mouseenter)="podgladJezyka(opcja.kod)" (mouseleave)="podgladJezyka(null)"
+            (focus)="podgladJezyka(opcja.kod)" (blur)="podgladJezyka(null)"
+            (click)="wybierzJezyk(opcja.kod)" [attr.aria-pressed]="tl.jezyk() === opcja.kod">
+            <span class="flaga-kafelka">{{ opcja.flaga }}</span>
+            <span><strong>{{ tl.t(opcja.nazwa) }}</strong><small>{{ opcja.nazwaOjczysta }}</small></span>
+            @if (tl.jezyk() === opcja.kod) { <span class="check-jezyka">✓</span> }
+          </button>
+        }
+      </div>
+    </div>
+  </section>
 
   <section class="ustawienia-sekcja" aria-labelledby="wyglad-tytul">
     <div class="ustawienia-sekcja-naglowek">
       <span class="ustawienia-ikona">◐</span>
-      <div><p class="nadtytul">WYGLĄD STRONY</p><h2 id="wyglad-tytul">Motyw</h2></div>
+      <div><p class="nadtytul">{{ tl.t('WYGLĄD STRONY') }}</p><h2 id="wyglad-tytul">{{ tl.t('Motyw') }}</h2></div>
     </div>
 
     <article class="ustawienie-wiersz">
       <div class="ustawienie-tekst">
-        <strong>Tryb ciemny</strong>
-        <p>Przyciemnia tło, menu, karty, książeczkę, formularze i plansze minigierek.</p>
+        <strong>{{ tl.t('Tryb ciemny') }}</strong>
+        <p>{{ tl.t('Przyciemnia tło, menu, karty, książeczkę, formularze i plansze minigierek.') }}</p>
       </div>
-      <label class="przelacznik" aria-label="Włącz lub wyłącz tryb ciemny">
+      <label class="przelacznik" [attr.aria-label]="tl.t('Włącz lub wyłącz tryb ciemny')">
         <input type="checkbox" [checked]="ustawienia.trybCiemny()" (change)="zmienMotyw($event)" />
         <span class="suwak"></span>
       </label>
@@ -26,32 +83,32 @@
     <div class="podglad-motywu" [class.ciemny]="ustawienia.trybCiemny()">
       <div class="podglad-kropki"><i></i><i></i><i></i></div>
       <div class="podglad-linia"></div>
-      <strong>{{ ustawienia.trybCiemny() ? 'Ciemny motyw jest aktywny' : 'Jasny motyw jest aktywny' }}</strong>
-      <span>{{ ustawienia.trybCiemny() ? 'Spokojniejszy wygląd do wieczornych treningów.' : 'Klasyczny papierowy wygląd BenchmarkGames.' }}</span>
+      <strong>{{ tl.t(ustawienia.trybCiemny() ? 'Ciemny motyw jest aktywny' : 'Jasny motyw jest aktywny') }}</strong>
+      <span>{{ tl.t(ustawienia.trybCiemny() ? 'Spokojniejszy wygląd do wieczornych treningów.' : 'Klasyczny papierowy wygląd BenchmarkGames.') }}</span>
     </div>
   </section>
 
   <section class="ustawienia-sekcja" aria-labelledby="dostepnosc-tytul">
     <div class="ustawienia-sekcja-naglowek">
       <span class="ustawienia-ikona">✧</span>
-      <div><p class="nadtytul">WYGODA</p><h2 id="dostepnosc-tytul">Dostępność i ruch</h2></div>
+      <div><p class="nadtytul">{{ tl.t('WYGODA') }}</p><h2 id="dostepnosc-tytul">{{ tl.t('Dostępność i ruch') }}</h2></div>
     </div>
 
     <article class="ustawienie-wiersz">
       <div class="ustawienie-tekst">
-        <strong>Ogranicz animacje</strong>
-        <p>Wyłącza większość przejść, ruchów i efektów animowanych na stronie.</p>
+        <strong>{{ tl.t('Ogranicz animacje') }}</strong>
+        <p>{{ tl.t('Wyłącza większość przejść, ruchów i efektów animowanych na stronie.') }}</p>
       </div>
-      <label class="przelacznik" aria-label="Ogranicz animacje">
+      <label class="przelacznik" [attr.aria-label]="tl.t('Ogranicz animacje')">
         <input type="checkbox" [checked]="ustawienia.ograniczAnimacje()" (change)="zmienAnimacje($event)" />
         <span class="suwak"></span>
       </label>
     </article>
-    <p class="ustawienia-info">Zmiany są stosowane od razu. Nie musisz odświeżać strony.</p>
+    <p class="ustawienia-info">{{ tl.t('Zmiany są stosowane od razu. Nie musisz odświeżać strony.') }}</p>
   </section>
 
   <section class="ustawienia-stopka">
     <span>✎</span>
-    <div><strong>Twoje ustawienia są prywatne.</strong><p>Motyw i preferencje animacji są zapisane lokalnie. Nie wymagają konta i nie wpływają na wyniki minigier.</p></div>
+    <div><strong>{{ tl.t('Twoje ustawienia są prywatne.') }}</strong><p>{{ tl.t('Motyw i preferencje animacji są zapisane lokalnie. Nie wymagają konta i nie wpływają na wyniki minigier.') }}</p></div>
   </section>
 </main>

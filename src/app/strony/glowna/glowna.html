@@ -3,35 +3,35 @@
 <main class="strona-glowna">
   <section class="hero">
     <div class="hero-tekst">
-      <p class="nadtytul">MAŁE TESTY. KONKRETNE WYNIKI.</p>
-      <h1>Sprawdź,<br><em>co potrafisz.</em></h1>
-      <p class="opis-hero">Refleks, pamięć, precyzja i koncentracja. Kilka krótkich prób, zero zakładania konta i zawsze coś do poprawienia.</p>
+      <p class="nadtytul">{{ tl.t("MAŁE TESTY. KONKRETNE WYNIKI.") }}</p>
+      <h1>{{ tl.t("Sprawdź,") }}<br><em>{{ tl.t("co potrafisz.") }}</em></h1>
+      <p class="opis-hero">{{ tl.t("Refleks, pamięć, precyzja i koncentracja. Kilka krótkich prób, zero zakładania konta i zawsze coś do poprawienia.") }}</p>
       <div class="hero-akcje">
-        <a class="przycisk-glowny" routerLink="/gry">Przeglądaj gry <span>→</span></a>
-        <a class="link-prosty" routerLink="/wyzwanie">Dzisiejsze wyzwanie</a>
+        <a class="przycisk-glowny" routerLink="/gry">{{ tl.t("Przeglądaj gry") }} <span>→</span></a>
+        <a class="link-prosty" routerLink="/wyzwanie">{{ tl.t("Dzisiejsze wyzwanie") }}</a>
       </div>
     </div>
 
     <aside class="karta-dnia">
-      <div class="karta-dnia-gora"><span>NA DZIŚ</span><b>01 / 01</b></div>
+      <div class="karta-dnia-gora"><span>{{ tl.t("NA DZIŚ") }}</span></div>
       <div class="znak-dnia">◉</div>
-      <p class="etykieta-dnia">WYZWANIE DNIA</p>
-      <h2>Czas reakcji</h2>
-      <p>Pięć prób. Jeden cel: zareaguj, zanim zdążysz się zastanowić.</p>
-      <a routerLink="/wyzwanie">Zobacz zadanie <span>↗</span></a>
+      <p class="etykieta-dnia">{{ tl.t("WYZWANIE DNIA") }}</p>
+      <h2>{{ tl.t("Czas reakcji") }}</h2>
+      <p>{{ tl.t("Pięć prób. Jeden cel: zareaguj, zanim zdążysz się zastanowić.") }}</p>
+      <a routerLink="/wyzwanie">{{ tl.t("Zobacz zadanie") }} <span>↗</span></a>
     </aside>
   </section>
 
   <section class="sekcja-gier" id="polecane">
     <div class="naglowek-sekcji">
       <div>
-        <p class="nadtytul">NA CO MASZ OCHOTĘ?</p>
-        <h2>Wybierz coś dla siebie</h2>
+        <p class="nadtytul">{{ tl.t("NA CO MASZ OCHOTĘ?") }}</p>
+        <h2>{{ tl.t("Wybierz coś dla siebie") }}</h2>
       </div>
-      <a class="link-wszystkie" routerLink="/gry">Wszystkie gry <span>→</span></a>
+      <a class="link-wszystkie" routerLink="/gry">{{ tl.t("Wszystkie gry") }} <span>→</span></a>
     </div>
 
-    <div class="siatka-gier" [class.zmienia-zestaw]="zmianaZestawu()" aria-label="Losowo wybrane gry">
+    <div class="siatka-gier" [class.zmienia-zestaw]="zmianaZestawu()" [attr.aria-label]="tl.t('Losowo wybrane gry')">
       <svg class="dekoracje-gier" viewBox="0 0 1000 500" aria-hidden="true">
         <path d="M22 110 Q70 45 118 105 T210 94" class="rysunek-fioletowy" />
         <path d="M34 128 l18 -18 18 18 -18 18z" class="rysunek-koralowy" />
@@ -51,14 +51,14 @@
           [class.odpalana]="uruchamianaGra() === gra.slug"
           [disabled]="uruchamianaGra() !== null"
           (click)="otworzGre(gra)">
-          <span class="karta-meta"><b>{{ gra.kategoria }}</b><i>↗</i></span>
+          <span class="karta-meta"><b>{{ tl.t(gra.kategoria) }}</b><i>↗</i></span>
           <span class="karta-symbol">{{ gra.symbol }}</span>
           <span class="karta-dol">
-            <strong>{{ gra.nazwa }}</strong>
-            <small>{{ gra.opis }}</small>
+            <strong>{{ tl.t(gra.nazwa) }}</strong>
+            <small>{{ tl.t(gra.opis) }}</small>
           </span>
           @if (!gra.gotowa) {
-            <span class="status-gry">Wkrótce</span>
+            <span class="status-gry">{{ tl.t("Wkrótce") }}</span>
           }
         </button>
       }
@@ -70,9 +70,9 @@
         [class.odpalana]="uruchamianaGra() === losowaMinigra().slug"
         [disabled]="uruchamianaGra() !== null"
         (click)="otworzGre(losowaMinigra())">
-        <small>LOSOWA MINIGRA</small>
-        <strong>{{ losowaMinigra().nazwa }}</strong>
-        <span>Sprawdź się <b>↗</b></span>
+        <small>{{ tl.t("LOSOWA MINIGRA") }}</small>
+        <strong>{{ tl.t(losowaMinigra().nazwa) }}</strong>
+        <span>{{ tl.t("Sprawdź się") }} <b>↗</b></span>
       </button>
     </div>
 
@@ -80,15 +80,15 @@
 
   <section class="dolny-pasek">
     <div>
-      <p class="nadtytul">TWOJE POSTĘPY</p>
-      <h2>Wynik to dopiero początek.</h2>
-      <p>Wróć do ulubionych testów, obserwuj swoje rekordy i sprawdzaj, czy robisz postępy.</p>
+      <p class="nadtytul">{{ tl.t("TWOJE POSTĘPY") }}</p>
+      <h2>{{ tl.t("Wynik to dopiero początek.") }}</h2>
+      <p>{{ tl.t("Wróć do ulubionych testów, obserwuj swoje rekordy i sprawdzaj, czy robisz postępy.") }}</p>
     </div>
-    <a routerLink="/statystyki">Zobacz statystyki <span>→</span></a>
+    <a routerLink="/statystyki">{{ tl.t("Zobacz statystyki") }} <span>→</span></a>
   </section>
 </main>
 
 <footer class="stopka">
-  <div><strong>BENCHMARK<span>GAMES</span></strong><small>Trenuj. Testuj. Poprawiaj swój wynik.</small></div>
-  <div class="stopka-meta"><span>© 2026 BenchmarkGames</span><a class="wersja-strony" href="https://github.com/K0m0rniczek/BenchmarkGames/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">Wersja v0.1.0</a></div>
+  <div><strong>BENCHMARK<span>GAMES</span></strong><small>{{ tl.t("Trenuj. Testuj. Poprawiaj swój wynik.") }}</small></div>
+  <div class="stopka-meta"><span>© 2026 BenchmarkGames</span><a class="wersja-strony" href="https://github.com/K0m0rniczek/BenchmarkGames/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">{{ tl.t('Wersja') }} v0.1.0</a></div>
 </footer>

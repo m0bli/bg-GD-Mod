@@ -133,3 +133,11 @@
   .wynik-pisania > div { flex-direction: row; justify-content: space-between; gap: 10px; }
   .wynik-pisania span { margin-top: 0; }
 }
+
+
+/* Tekst źródłowy jest tylko wzorcem do przepisania, nie materiałem do kopiowania. */
+.pisanie .tekst-do-przepisania {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}

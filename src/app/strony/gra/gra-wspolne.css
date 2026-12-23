@@ -201,3 +201,57 @@
   .naglowek-gry > p:last-child { font-size: 15px; }
   .instrukcja { flex-direction: column; gap: 5px; }
 }
+
+
+/* Pasek narzędzi i powiększony widok minigry. */
+.pasek-narzedzi-gry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.pasek-narzedzi-gry .powrot { margin: 0; }
+.przycisk-powiekszenia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 12px;
+  color: var(--purple-dark);
+  background: var(--paper);
+  border: 1.5px dashed var(--purple);
+  border-radius: 5px;
+  font: 16px 'Patrick Hand', cursive;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.przycisk-powiekszenia:hover { background: var(--bg); transform: translateY(-1px); }
+.przycisk-powiekszenia:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.przycisk-powiekszenia span { font-size: 19px; line-height: 1; }
+
+.ekran-gry.powiekszony {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 77px);
+  padding: 12px clamp(14px, 2.5vw, 42px) 30px;
+}
+.ekran-gry.powiekszony .obszar-gry {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 150px);
+}
+.ekran-gry.powiekszony .plansza {
+  min-height: clamp(360px, 62vh, 720px);
+}
+.ekran-gry.powiekszony .pisanie .tekst-do-przepisania {
+  font-size: clamp(21px, 2vw, 28px);
+}
+.ekran-gry.powiekszony .pole-pisania {
+  min-height: clamp(140px, 22vh, 260px);
+}
+@media (max-width: 600px) {
+  .pasek-narzedzi-gry { gap: 8px; }
+  .przycisk-powiekszenia { padding: 6px 9px; font-size: 14px; }
+}

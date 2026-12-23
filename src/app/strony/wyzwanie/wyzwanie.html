@@ -1,76 +1,77 @@
 <app-nawigacja />
 <main class="podstrona" obslugaSpacji (spacja)="obsluzSpacje()">
   <header class="naglowek-podstrony">
-    <p class="nadtytul">CODZIENNA SERIA / BENCHMARKGAMES</p>
-    <h1>Wyzwanie dnia</h1>
-    <p class="data-wyzwania">{{ dzisiaj }}</p>
-    <p class="wprowadzenie">Kilka minigierek, jedna seria. Znasz kolejność, ale specjalne zasady poznasz dopiero przed każdym zadaniem.</p>
+    <p class="nadtytul">{{ tl.t("CODZIENNA SERIA / BENCHMARKGAMES") }}</p>
+    <h1>{{ tl.t("Wyzwanie dnia") }}</h1>
+    <p class="data-wyzwania">{{ dzisiaj() }}</p>
+    <p class="wprowadzenie">{{ tl.t("Kilka minigierek, jedna seria. Znasz kolejność, ale specjalne zasady poznasz dopiero przed każdym zadaniem.") }}</p>
   </header>
 
   @if (zakonczone()) {
     <section class="panel-glowny podsumowanie">
-      <span class="znacznik">SERIA UKOŃCZONA</span>
-      <h2>Wszystkie wyzwania za Tobą!</h2>
-      <p>{{ trybTestera() ? 'To była powtórka w trybie testera.' : 'Ukończyłeś dzisiejszy zestaw. Wróć jutro po nową serię.' }}</p>
+      <span class="znacznik">{{ tl.t("SERIA UKOŃCZONA") }}</span>
+      <h2>{{ tl.t("Wszystkie wyzwania za Tobą!") }}</h2>
+      <p>{{ tl.t(trybTestera() ? 'To była powtórka w trybie testera.' : 'Ukończyłeś dzisiejszy zestaw. Wróć jutro po nową serię.') }}</p>
       <div class="pasek-postepu"><span [style.width.%]="100"></span></div>
-      <strong>100% ukończenia</strong>
-      <button class="przycisk-dalej" type="button" (click)="powtorzJakoTester()">↻ Powtórz wyzwanie (tryb testera)</button>
+      <strong>{{ tl.t("100% ukończenia") }}</strong>
+      <button class="przycisk-dalej" type="button" (click)="powtorzJakoTester()">{{ tl.t("↻ Powtórz wyzwanie (tryb testera)") }}</button>
     </section>
   } @else if (aktywny(); as gra) {
     <div class="uklad-wyzwania">
       <aside class="lista-panel">
-        <div class="lista-naglowek"><span>DZISIEJSZA KOLEJNOŚĆ</span><strong>{{ etapy().length }} WYZWANIA</strong></div>
+        <div class="lista-naglowek"><span>{{ tl.t("DZISIEJSZA KOLEJNOŚĆ") }}</span><strong>{{ etapy().length }} {{ tl.t('WYZWANIA') }}</strong></div>
         <ol class="lista-etapow">
           @for (etap of etapy(); track etap.slug; let i = $index) {
             <li [class.aktywny]="i === indeks()" [class.zrobiony]="etap.ukonczona">
               <span class="numer">{{ etap.ukonczona ? '✓' : (i + 1).toString().padStart(2, '0') }}</span>
-              <span class="nazwa">{{ etap.nazwa }}</span>
-              @if (etap.ukonczona) { <span class="status">GOTOWE</span> }
-              @else if (i === indeks()) { <span class="status teraz">TERAZ</span> }
-              @else { <span class="status ukryte">W KOLEJCE</span> }
+              <span class="nazwa">{{ tl.t(etap.nazwa) }}</span>
+              @if (etap.ukonczona) { <span class="status">{{ tl.t("GOTOWE") }}</span> }
+              @else if (i === indeks()) { <span class="status teraz">{{ tl.t("TERAZ") }}</span> }
+              @else { <span class="status ukryte">{{ tl.t("W KOLEJCE") }}</span> }
             </li>
           }
         </ol>
-        <div class="postep-opis"><span>Postęp serii</span><strong>{{ liczbaUkonczonych() }}/{{ etapy().length }}</strong></div>
+        <div class="postep-opis"><span>{{ tl.t("Postęp serii") }}</span><strong>{{ liczbaUkonczonych() }}/{{ etapy().length }}</strong></div>
         <div class="pasek-postepu" role="progressbar" [attr.aria-valuenow]="postep()" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="postep()"></span></div>
-        @if (trybTestera()) { <p class="tryb-testera">TRYB TESTERA — POWTÓRKA</p> }
+        @if (trybTestera()) { <p class="tryb-testera">{{ tl.t("TRYB TESTERA — POWTÓRKA") }}</p> }
       </aside>
       <section class="panel-glowny">
-        <div class="panel-meta"><span>WYZWANIE {{ (indeks() + 1).toString().padStart(2, '0') }}</span><span>{{ gra.nazwa }}</span></div>
-        <span class="znacznik">SPECJALNA ZASADA ODKRYTA</span>
-        <h2>{{ gra.nazwa }}</h2>
-        <p class="quirk">{{ gra.quirk }}</p>
-        <p class="opis">{{ gra.opis }}</p>
+        <div class="panel-meta"><span>{{ tl.t('WYZWANIE') }} {{ (indeks() + 1).toString().padStart(2, '0') }}</span><span>{{ tl.t(gra.nazwa) }}</span></div>
+        <span class="znacznik">{{ tl.t("SPECJALNA ZASADA ODKRYTA") }}</span>
+        <h2>{{ tl.t(gra.nazwa) }}</h2>
+        <p class="quirk">{{ tl.t(gra.quirk) }}</p>
+        <p class="opis">{{ tl.t(gra.opis) }}</p>
+        @if (gra.ukonczona) {
+          <div class="ukonczone-info">{{ tl.t("To wyzwanie zostało zaliczone.") }}</div>
+          <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">{{ tl.t("Następne wyzwanie →") }}</button>
+        } @else {
         @if (gra.slug === 'czas-reakcji') {
           <div class="reakcja">
-            <div class="reakcja-info"><span>CEL</span><strong>3,00 s</strong><small>tolerancja ±100 ms · 3 próby</small></div>
-            @if (stan() === 'czekaj') { <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">CZEKAJ NA ZIELONE...</button> }
-            @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" aria-live="polite" (click)="kliknijPole()">KLIK!</button> }
-            @else if (stan() === 'falstart') { <div class="pole-reakcji falstart">ZA WCZEŚNIE!</div> }
-            @else if (stan() === 'wynik') { <div class="pole-reakcji wynik">RÓŻNICA: {{ najlepszaRoznica() }} ms</div> }
-            @else { <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?' }}</button> }
-            <p class="komunikat">{{ komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.' }}</p>
-            <div class="proby">PRÓBY: <strong>{{ proby() }}/3</strong></div>
+            <div class="reakcja-info"><span>{{ tl.t("CEL") }}</span><strong>{{ celSekundy() }} s</strong><small>{{ tl.t('tolerancja ±{tolerance} ms · {attempts} próby').replace('{tolerance}', tolerancja().toString()).replace('{attempts}', limitProb().toString()) }}</small></div>
+            @if (stan() === 'czekaj') { <button class="pole-reakcji czekaj" type="button" (click)="kliknijPole()">{{ tl.t("CZEKAJ NA ZIELONE...") }}</button> }
+            @else if (stan() === 'gotowy') { <button class="pole-reakcji gotowy" type="button" aria-live="polite" (click)="kliknijPole()">{{ tl.t("KLIK!") }}</button> }
+            @else if (stan() === 'falstart') { <div class="pole-reakcji falstart">{{ tl.t("ZA WCZEŚNIE!") }}</div> }
+            @else if (stan() === 'wynik') { <div class="pole-reakcji wynik">{{ tl.t('RÓŻNICA') }}: {{ najlepszaRoznica() }} ms</div> }
+            @else { <button class="pole-reakcji start" type="button" (click)="rozpocznijProbe()">{{ tl.t(proby() === 0 ? 'ROZPOCZNIJ PRÓBĘ' : 'GOTOWY NA NASTĘPNĄ?') }}</button> }
+            <p class="komunikat">{{ tl.t(komunikat() || 'Kliknij, aby rozpocząć odliczanie. Nie klikaj, zanim pole zmieni kolor.') }}</p>
+            <div class="proby">{{ tl.t('PRÓBY') }}: <strong>{{ proby() }}/{{ limitProb() }}</strong></div>
             @if (stan() === 'wynik' || stan() === 'falstart') {
-              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ proby() < 3 ? 'Następna próba' : (czyZaliczone() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa') }} →</button>
+              <button class="przycisk-dalej" type="button" (click)="kolejnaProbaLubDalej()">{{ tl.t(proby() < limitProb() ? 'Następna próba' : (czyZaliczone() ? 'Zakończ wyzwanie' : 'Sprawdź wynik i zacznij od nowa')) }} →</button>
             }
           </div>
         } @else if (gra.slug === 'trener-celnosci') {
-          <app-trener-celnosci [trybWyzwania]="true" (zaliczono)="zakonczTrenerWyzwanie()"
-            (niezaliczono)="niezaliczTrenerWyzwanie()" />
+          <app-trener-celnosci [trybWyzwania]="true" [wariantWyzwania]="gra.wariant"
+            [wymaganeTrafienia]="gra.wymaganeTrafienia ?? 10"
+            [limitCzasuWyzwania]="gra.limitCzasu ?? 45"
+            [dopuszczalnePudla]="gra.dopuszczalnePudla ?? 2" [restartToken]="restartToken()"
+            (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         } @else {
-          <div class="placeholder">
-            <span class="placeholder-ikona">✳</span><strong>[Minigierka jest w trakcie pracy]</strong>
-            <p>Ta minigierka zostanie podłączona do Wyzwania dnia w kolejnej aktualizacji.</p>
-            <button class="przycisk-dalej" type="button" (click)="pominWersjeRobocza()">Pomiń na czas prac →</button>
-          </div>
+          <app-minigra-rozgrywka [slug]="gra.slug" [wariant]="gra.wariant" [trybWyzwania]="true" [restartToken]="restartToken()"
+            (zaliczono)="zakonczTrenerWyzwanie()" (niezaliczono)="niezaliczTrenerWyzwanie()" />
         }
-        @if (gra.ukonczona && !zakonczone()) {
-          <div class="ukonczone-info">To wyzwanie zostało zaliczone.</div>
-          <button class="przycisk-dalej" type="button" (click)="przejdzDalej()">Następne wyzwanie →</button>
         }
       </section>
     </div>
   }
-  <p class="uwaga">Dzisiejszy zestaw i kolejność są takie same dla wszystkich. Postęp zapisuje się lokalnie w tej przeglądarce.</p>
+  <p class="uwaga">{{ tl.t("Dzisiejszy zestaw i kolejność są takie same dla wszystkich. Postęp zapisuje się lokalnie w tej przeglądarce.") }}</p>
 </main>

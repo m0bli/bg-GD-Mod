@@ -1,0 +1,55 @@
+/* Dodatkowe plansze i wybory trybów w Trenerze celności */
+html.motyw-ciemny :is(.tryby-celnosci button,.wyniki-biezace>div){
+  color:#eee8f5!important;
+  background:#2b2435!important;
+  border-color:#6d5d80!important;
+}
+html.motyw-ciemny .tryby-celnosci button.aktywny{background:#403254!important;border-color:#ad90dc!important}
+html.motyw-ciemny .tryby-celnosci small,
+html.motyw-ciemny .wyniki-biezace span{color:#c0b6ce!important}
+html.motyw-ciemny .tryby-celnosci strong,
+html.motyw-ciemny .wyniki-biezace strong{color:#e4d4ff!important}
+html.motyw-ciemny .zasady-celnosci{color:#c0b6ce!important}
+html.motyw-ciemny .plansza-celnosci{
+  background-color:#211c2b!important;
+  background-image:linear-gradient(rgba(185,154,239,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(185,154,239,.09) 1px,transparent 1px)!important;
+  border-color:#76658c!important;
+}
+html.motyw-ciemny .podpis-planszy,
+html.motyw-ciemny .podpowiedz-planszy{color:#b9adc8!important}
+html.motyw-ciemny .postep-celnosci{background:#352b43!important;border-color:#76658c!important}
+html.motyw-ciemny .odliczanie-celnosci{background:#30283b!important;border-color:#76658c!important}
+html.motyw-ciemny .odliczanie-celnosci strong{color:#e5d7ff!important}
+html.motyw-ciemny .dolny-pasek>a{color:#f4edff!important}
+
+
+
+/* Dolny panel statystyk Trenera celności — reguła globalna działa też w trybie fullscreen. */
+html.motyw-ciemny .trener-celnosci .wyniki-biezace{
+  background:rgba(36,31,45,.97)!important;
+  border-color:#86729f!important;
+  color:#f2edf8!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.42)!important;
+}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace>div{
+  background:#2b2435!important;
+  border-color:#6d5d80!important;
+}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace span{color:#c0b6ce!important}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace strong{color:#e4d4ff!important}
+
+/* Drobne elementy ekranów minigier w trybie nocnym */
+html.motyw-ciemny .powrot{
+  color:#d5c3f2!important;
+  background:#30283b!important;
+  border-color:#76658c!important;
+}
+html.motyw-ciemny :is(.etykieta-pisania,.wynik-pisania span,.wynik-komunikat p,.niedostepna>p,.niedostepna>strong){
+  color:#c8bdd5!important;
+}
+html.motyw-ciemny .niedostepna .separator{border-top-color:#655777!important}
+html.motyw-ciemny .niedostepna .symbol{background:#6b5b3b!important;color:#fff0b4!important;border-color:#a48c60!important}
+
+
+/* Czytelniejszy tytuł serii w historii wyzwań w ciemnym motywie */
+html.motyw-ciemny .historia-wyzwan .liczba-gier{color:#f0e7ff!important;text-shadow:0 1px 2px rgba(0,0,0,.28)}

@@ -1,0 +1,140 @@
+/* Globalny motyw ciemny — wspólna paleta dla wszystkich podstron i minigier */
+html.motyw-ciemny{
+  color-scheme:dark;
+  --bg:#17141f;
+  --paper:#241f2d;
+  --ink:#f2edf8;
+  --muted:#c0b6ce;
+  --purple:#b99aef;
+  --purple-dark:#e5d7ff;
+  --coral:#ff9b8c;
+  --mint:#91dbc9;
+  --yellow:#f6d66b;
+  --line:#554866;
+  background:#17141f;
+}
+html.motyw-ciemny body{
+  color:#eee8f5;
+  background-color:#17141f;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(164,140,196,.12) 32px,transparent 33px),
+    radial-gradient(ellipse at 18% 12%,rgba(75,61,91,.28),transparent 58%);
+}
+html.motyw-ciemny body:before{background:rgba(220,126,126,.23)}
+html.motyw-ciemny app-root{color:#eee8f5}
+html.motyw-ciemny app-root app-glowna,
+html.motyw-ciemny app-root app-wszystkie-gry,
+html.motyw-ciemny app-root app-statystyki,
+html.motyw-ciemny app-root app-wyzwanie,
+html.motyw-ciemny app-root app-gra,
+html.motyw-ciemny app-root app-ustawienia{color:#eee8f5;background:transparent!important}
+html.motyw-ciemny :is(.strona-glowna,.podstrona,.ekran-gry){color:#eee8f5;background:transparent!important}
+html.motyw-ciemny :is(.pasek,.obszar-gry,.naglowek-podstrony,.lista-panel,.panel-glowny,.historia,.ustawienia-sekcja,.ksiega-notatka,.brak-wynikow,.pusta-historia,.wpis-wyzwania,.karta-katalogu,.karta-gry,.tekst-do-przepisania,.pole-pisania,.wynik-pisania>div,.notatka-kategorii,.reakcja,.placeholder){
+  color:#eee8f5!important;
+  background-color:#241f2d!important;
+  border-color:#655777!important;
+}
+html.motyw-ciemny .pasek{background:#211c2a!important;border-bottom-color:#594968!important}
+html.motyw-ciemny .naglowek-podstrony{background:rgba(74,58,91,.72)!important}
+html.motyw-ciemny :is(.naglowek-podstrony h1,.naglowek-gry h1,.hero h1,.naglowek-sekcji h2,.dolny-pasek h2,.panel-glowny h2,.strona-ksiegi h2,.ustawienia-sekcja-naglowek h2,.ksiega-notatka h3,.ustawienie-tekst strong,.ustawienia-stopka strong,.pusta-historia h3,.brak-wynikow strong){
+  color:#f4edff!important;
+}
+html.motyw-ciemny :is(.opis-hero,.naglowek-podstrony>p:last-child,.naglowek-gry>p:last-child,.wprowadzenie,.opis,.komunikat,.pusta-historia p,.karta-katalogu p,.karta-dol small,.ustawienie-tekst p,.ustawienia-stopka p,.ksiega-notatka p,.informacja-o-danych,.uwaga,.notatka-kategorii p){
+  color:#c0b6ce!important;
+}
+html.motyw-ciemny :is(.nadtytul,.etykieta-pisania,.tryb-ksiegi-podpis,.licznik-stron,.data-wyzwania,.lista-naglowek,.panel-meta,.status,.data-wpisu,.licznik-historii,.notatka-etykieta){
+  color:#c0a9eb!important;
+}
+html.motyw-ciemny .ksiega-okladka{background:linear-gradient(115deg,#39284d,#61477d 48%,#45315e)!important;border-color:#a58bc7!important}
+html.motyw-ciemny .ksiega-grzbiet{border-color:rgba(225,210,244,.28)}
+html.motyw-ciemny .strona-ksiegi{
+  color:#eee8f5!important;
+  background:repeating-linear-gradient(to bottom,#272130 0,#272130 31px,#41364e 32px,#272130 33px)!important;
+  border-color:#655777!important;
+  box-shadow:inset 8px 0 15px rgba(0,0,0,.18),inset -3px 0 8px rgba(0,0,0,.12)!important;
+}
+html.motyw-ciemny .strona-ksiegi::before{opacity:.35}
+html.motyw-ciemny .strona-ksiegi::after{border-left-color:rgba(255,128,140,.22)}
+html.motyw-ciemny :is(.kafelek-stat,.podsumowanie-ksiegi .kafelek-stat,.wynik-podsumowania>div){
+  color:#eee8f5!important;background:rgba(50,42,62,.94)!important;border-color:#75658a!important;
+}
+html.motyw-ciemny :is(.kafelek-stat strong,.wynik-podsumowania strong,.wynik-pisania strong,.notatka-liczba strong){color:#c6a9ff!important}
+html.motyw-ciemny .kafelek-stat.wyróżniony{background:rgba(114,65,84,.34)!important}
+html.motyw-ciemny :is(.nawigacja-ksiegi button,.wybor-trybu-ksiegi button,.filtry button,.wybor-dlugosci button,.przypnij){
+  color:#e4d8f6!important;background:#30283b!important;border-color:#76658c!important;
+}
+html.motyw-ciemny :is(.nawigacja-ksiegi button.aktywna,.wybor-trybu-ksiegi button.aktywny,.filtry button.aktywny,.wybor-dlugosci button.aktywna){
+  color:#fff!important;background:#7652a2!important;border-color:#a991cc!important;
+}
+html.motyw-ciemny :is(.wyszukiwarka,.pole-pisania,.tekst-do-przepisania,.podglad-motywu:not(.ciemny)){
+  color:#f0eafa!important;background:#211c2a!important;border-color:#75658a!important;
+}
+html.motyw-ciemny input,html.motyw-ciemny textarea,html.motyw-ciemny select{
+  color:#f2edf8;
+  background-color:#211c2a;
+  border-color:#75658a;
+}
+html.motyw-ciemny input::placeholder,html.motyw-ciemny textarea::placeholder{color:#a89bb8}
+html.motyw-ciemny :is(.stopka,.stopka-podstrony){color:#b4a9c1!important;border-color:#554866!important}
+html.motyw-ciemny :is(.stopka-meta>*,.stopka>div strong){color:#dfd3f0!important}
+html.motyw-ciemny :is(.link-prosty,.link-wszystkie,.naglowek-historii>a,.wersja-strony,.pusta-historia a,.ksiega-notatka a,.link-statystyki,.stopka-podstrony a){
+  color:#c3a9ff!important;
+}
+html.motyw-ciemny .karta-gry{background:rgba(38,32,48,.96)!important;color:#f2edf8!important}
+html.motyw-ciemny .karta-dnia{background:#60458a!important}
+html.motyw-ciemny .karta-dnia h2,html.motyw-ciemny .karta-dnia>p{color:#fff!important}
+html.motyw-ciemny .dolny-pasek{background:#24413d!important;border-color:#6b958c!important}
+html.motyw-ciemny .dolny-pasek p:last-child{color:#d2e7e1!important}
+html.motyw-ciemny .hero h1 em{color:#c6a9ff!important}
+html.motyw-ciemny .karta-katalogu h2,html.motyw-ciemny .karta-dol strong{color:#f2edf8!important}
+html.motyw-ciemny .status-gry{background:#3a3047!important;border-color:#75658a!important;color:#d9c9ee!important}
+html.motyw-ciemny :is(.lista-etapow li,.reakcja,.placeholder,.tryb-testera,.quirk,.zasady-wyzwania,.odliczanie-celnosci){
+  color:#eee8f5!important;background-color:#30283b!important;border-color:#6e5d83!important;
+}
+html.motyw-ciemny .quirk{color:#e7daf7!important}
+html.motyw-ciemny .lista-etapow li.aktywny{background:#413255!important}
+html.motyw-ciemny .lista-etapow li.zrobiony{background:#203c36!important;border-color:#5f9e89!important}
+html.motyw-ciemny .reakcja{background:#292334!important}
+html.motyw-ciemny .plansza:not(.teraz):not(.czekanie):not(.falstart):not(.rezultat){background:#373044!important;color:#f2edf8!important}
+html.motyw-ciemny .plansza.teraz{background:#79d3a6!important;color:#173d31!important}
+html.motyw-ciemny :is(.instrukcja,.postep-pisania,.podpowiedz-planszy,.komunikat-pisania,.data-wpisu,.licznik-wynikow,td,th){
+  color:#bdb2ca!important;
+}
+html.motyw-ciemny .tabela-przewijana th{border-bottom-color:#554866!important}
+html.motyw-ciemny .tabela-przewijana td{border-bottom-color:#3a3045!important}
+html.motyw-ciemny .tabela-przewijana td.czas{color:#eadfff!important}
+html.motyw-ciemny .wybor-dlugosci button.aktywna{background:#7652a2!important}
+html.motyw-ciemny .przycisk-jasny{background:#30283b!important;color:#e8dbf7!important}
+html.motyw-ciemny .ustawienia-stopka{background:rgba(69,118,107,.16)!important}
+html.motyw-ciemny .ustawienia-ikona{background:#3b304a!important;color:#d2b6ff!important}
+html.motyw-ciemny .podglad-motywu{border-color:#75658a!important}
+html.motyw-ciemny .podglad-motywu.ciemny{background:#211b2b!important;color:#f5edff!important}
+html.motyw-ciemny ::selection{color:#fff;background:#7652a2}
+
+/* Ustawienie dostępności: wyłącza efekty ruchu bez zmiany logiki minigier. */
+html.ograniczone-animacje{scroll-behavior:auto!important}
+html.ograniczone-animacje *,html.ograniczone-animacje *::before,html.ograniczone-animacje *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  transition-delay:0ms!important;
+}
+
+
+/* Kontrast nawigacji i elementów globalnych w trybie nocnym */
+html.motyw-ciemny app-nawigacja{background:#211c2a!important;border-bottom-color:#594968!important;color:#eee8f5!important}
+html.motyw-ciemny app-nawigacja .marka{color:#f2edf8!important}
+html.motyw-ciemny app-nawigacja .nazwa-marki{color:#f2edf8!important}
+html.motyw-ciemny app-nawigacja nav a{color:#c7bdd4!important}
+html.motyw-ciemny app-nawigacja nav a:hover,
+html.motyw-ciemny app-nawigacja nav a.aktywny{color:#d0b5ff!important}
+html.motyw-ciemny app-nawigacja nav a.aktywny:after{background:#ff9b8c!important}
+html.motyw-ciemny .karta-gry .karta-meta{color:#c0b6ce!important}
+html.motyw-ciemny .karta-gry .karta-dol small{color:#c0b6ce!important}
+html.motyw-ciemny .karta-gry .status-gry{color:#d9c9ee!important}
+html.motyw-ciemny .lista-etapow li .nazwa{color:#eee8f5!important}
+html.motyw-ciemny .lista-etapow li .status{color:#c0b6ce!important}
+html.motyw-ciemny .przycisk-dalej{color:#fff!important;background:#7652a2!important;border-color:#a991cc!important}
+html.motyw-ciemny .ksiega-notatka .notatka-liczba{border-top-color:#655777!important}
+html.motyw-ciemny .karta-katalogu .karta-status{border-top-color:#51465f!important}

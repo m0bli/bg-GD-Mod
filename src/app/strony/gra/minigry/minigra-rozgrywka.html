@@ -1,0 +1,147 @@
+<section class="obszar-minigry">
+  <header class="naglowek-minigry">
+    <p class="nadtytul">{{ tl.t(trybWyzwania ? 'WYZWANIE DNIA' : 'MINIGRA / TRENING') }}</p>
+    <h2>{{ tl.t(nazwaKlucza) }}</h2>
+    <p>{{ tl.t(opisKlucza) }}</p>
+  </header>
+
+  @if (stan() === 'start') {
+    <div class="start-minigry">
+      <span class="ikona-minigry">✦</span>
+      <p>{{ tl.t('Gotowy na próbę?') }}</p>
+      <button type="button" class="przycisk-minigry" (click)="rozpocznij()">{{ tl.t('Rozpocznij grę') }} →</button>
+    </div>
+  } @else if (stan() === 'wynik') {
+    <div class="wynik-minigry" aria-live="polite">
+      <span class="wynik-znacznik" [class.przegrana]="!sukces()">{{ tl.t(sukces() ? 'ZADANIE WYKONANE' : 'PRÓBA NIEUDANA') }}</span>
+      <h3>{{ tl.t(sukces() ? 'Świetna robota!' : 'Tym razem się nie udało') }}</h3>
+      <div class="wynik-punkty"><strong>{{ punkty() }}</strong><span>{{ tl.t('Punkty') }}</span></div>
+      @if (trybWyzwania) {
+        <p>{{ tl.t('Wynik zapisano w dzisiejszym wyzwaniu.') }}</p>
+      } @else {
+        <button type="button" class="przycisk-minigry" (click)="ponow()">{{ tl.t('Zagraj ponownie') }} ↻</button>
+      }
+    </div>
+  } @else {
+    <div class="pasek-postepu-minigry">
+      <span>{{ tl.t('Runda') }} {{ runda() + 1 }}</span>
+      @if (slug === 'uderz-krecika') {
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaKrecika() }}{{ trybWyzwania ? ' /' + (wariant === 'krecik-seria' ? 14 : 10) : '' }}</span>
+        @if (trybWyzwania) { <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span> }
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+      } @else if (slug === 'skill-check') {
+        <span>{{ tl.t('Trafienia') }}: {{ trafieniaSkill() }}{{ trybWyzwania ? ' /5' : '' }}</span>
+        <span>{{ tl.t('Pudła') }}: {{ pudlaSkill() }}/3</span>
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+      } @else if (slug === 'test-stroopa') {
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+        <span>{{ tl.t('Pudła') }}: {{ pudla() }}</span>
+        <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span>
+      } @else if (slug === 'roznica-kolorow') {
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+        <span>{{ tl.t('Pudła') }}: {{ pudla() }}</span>
+        <span>{{ tl.t('Czas') }}: {{ czasPozostaly() }} s</span>
+      } @else {
+        <span>{{ tl.t('Punkty') }}: {{ punkty() }}</span>
+      }
+    </div>
+
+    @if (slug === 'pamiec-kwadraty') {
+      <div class="opis-zadania">{{ tl.t(stan() === 'podglad' ? 'Zapamiętaj podświetlone pola.' : 'Odtwórz układ, zaznaczając odpowiednie pola.') }}</div>
+      <div class="siatka-kwadratow" [class.podglad]="stan() === 'podglad'"
+        [style.gridTemplateColumns]="'repeat(' + rozmiarSiatkiKwadratow() + ', minmax(0, 1fr))'">
+        @for (i of polaKwadratow(); track i) {
+          <button type="button" [disabled]="stan() !== 'gra'"
+            [class.podswietlony]="stan() === 'podglad' && wzorPodgladu().includes(i)"
+            [class.zaznaczony]="stan() === 'gra' && zaznaczoneKwadraty().includes(i)"
+            (click)="kliknijKwadrat(i)" [attr.aria-label]="tl.t('Pole') + ' ' + (i + 1)"></button>
+        }
+      </div>
+      @if (stan() === 'gra') {
+        <p class="instrukcja-minigry">{{ tl.t('Zaznacz pola, a potem sprawdź odpowiedź.') }}</p>
+        <button type="button" class="przycisk-minigry" (click)="sprawdzKwadraty()">{{ tl.t('Sprawdź układ') }}</button>
+      }
+    }
+
+    @if (slug === 'pamiec-liczb') {
+      @if (stan() === 'podglad') {
+        <p class="etykieta-minigry">{{ tl.t('Zapamiętaj ten ciąg') }}</p>
+        <div class="ciag-liczb" (copy)="$event.preventDefault()" (contextmenu)="$event.preventDefault()">{{ ciagLiczb() }}</div>
+      } @else {
+        <p class="instrukcja-minigry">{{ tl.t('Wpisz zapamiętany ciąg cyfr.') }}</p>
+        <input class="pole-odpowiedzi" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" [value]="wpisanyCiag()"
+          (input)="wpisanyCiag.set($any($event.target).value)" (paste)="zablokujWklejanie($event)"
+          [attr.maxlength]="ciagLiczb().length" [attr.aria-label]="tl.t('Wpisz zapamiętany ciąg cyfr.')" />
+        <button type="button" class="przycisk-minigry" (click)="sprawdzLiczby()">{{ tl.t('Sprawdź ciąg') }}</button>
+      }
+    }
+
+    @if (slug === 'test-stroopa') {
+      <p class="instrukcja-minigry">{{ tl.t(wariant === 'stroop-odwrotnie' ? 'Wybierz treść słowa, nie kolor czcionki.' : 'Wybierz kolor czcionki, ignorując treść słowa.') }}</p>
+      <div class="slowo-stroopa" [style.color]="pobierzHexKoloru(kolorStroopa())">{{ tl.t(slowoStroopa()) }}</div>
+      <div class="opcje-stroopa">
+        @for (opcja of opcjeKolorow; track opcja.klucz) {
+          <button type="button" (click)="odpowiedzStroop(opcja.klucz)">{{ tl.t(opcja.klucz) }}</button>
+        }
+      </div>
+    }
+
+    @if (slug === 'roznica-kolorow') {
+      <p class="instrukcja-minigry">{{ tl.t('Znajdź pole o innym odcieniu.') }}</p>
+      <div class="siatka-kolorow" [style.gridTemplateColumns]="'repeat(' + (4 + runda()) + ', minmax(0, 1fr))'">
+        @for (kolor of polaKolorow(); track $index) {
+          <button type="button" [style.background]="kolor" (click)="kliknijKolor($index)"
+            [attr.aria-label]="tl.t('Pole') + ' ' + ($index + 1)"></button>
+        }
+      </div>
+    }
+
+    @if (slug === 'uderz-krecika') {
+      <p class="instrukcja-minigry">{{ tl.t('Klikaj cel, gdy się pojawi. Nie trafiaj w pułapkę.') }}</p>
+      <div class="siatka-krecika">
+        @for (i of [0,1,2,3,4,5,6,7,8]; track i) {
+          <button type="button" [class.krecik]="pozycjaKrecika() === i"
+            [class.pulapka]="pozycjaPulapki() === i" [class.trafiony]="trafionePoleKrecika() === i"
+            (click)="kliknijPoleKrecika(i)" [attr.aria-label]="tl.t('Pole') + ' ' + (i + 1)">
+            @if (trafionePoleKrecika() === i) { <span class="efekt-trafienia" aria-hidden="true">+100</span> }
+            @else if (pozycjaKrecika() === i) { <span aria-hidden="true">●</span> }
+            @else if (pozycjaPulapki() === i) { <span aria-hidden="true">✕</span> }
+          </button>
+        }
+      </div>
+    }
+
+    @if (slug === 'skill-check') {
+      <p class="instrukcja-minigry">{{ tl.t('Naciśnij przycisk, gdy wskazówka znajdzie się w zaznaczonym polu.') }}</p>
+      <button type="button" class="skill-kolo" (click)="kliknijSkillCheck()" [attr.aria-label]="tl.t('Zatrzymaj wskazówkę')">
+        <svg class="skill-grafika" viewBox="0 0 280 280" aria-hidden="true">
+          <circle class="skill-tor" cx="140" cy="140" r="90" fill="none"></circle>
+          @for (cel of katyCelu(); track $index) {
+            <path class="skill-strefa" [attr.d]="sciezkaStrefySkill(cel)" fill="none"
+              [attr.stroke-width]="gruboscStrefySkill()" stroke-linecap="round"></path>
+          }
+          <g [attr.transform]="'rotate(' + katWskazowki() + ' 140 140)'">
+            <line class="skill-wskazowka" x1="140" y1="140" x2="140" y2="250"></line>
+            <circle class="skill-koncowka" cx="140" cy="250" r="5"></circle>
+          </g>
+          <circle class="skill-srodek" cx="140" cy="140" r="8"></circle>
+          <rect class="skill-klawisz" x="96" y="126" width="88" height="28" rx="6"></rect>
+          <text class="skill-tekst-klawisza" x="140" y="145" text-anchor="middle">Space</text>
+        </svg>
+      </button>
+      <button type="button" class="przycisk-minigry skill-przycisk" (click)="kliknijSkillCheck()">{{ tl.t('ZATRZYMAJ!') }}</button>
+    }
+
+    @if (slug === 'szybkosc-pisania') {
+      @if (stan() === 'podglad') {
+        <p class="etykieta-minigry">{{ tl.t('Zapamiętaj zdanie. Za chwilę zniknie.') }}</p>
+        <div class="tekst-wyzwania">{{ tekstDoWpisania() }}</div>
+      } @else {
+        <p class="instrukcja-minigry">{{ tl.t('Przepisz zdanie dokładnie tak, jak je zapamiętałeś.') }}</p>
+        @if (wariant !== 'pisanie-pamiec') { <div class="tekst-wyzwania">{{ tekstDoWpisania() }}</div> }
+        <input class="pole-odpowiedzi" [value]="wpisanyTekst()" (input)="aktualizujPisanie($event)" autocomplete="off" [attr.aria-label]="tl.t('Przepisz zdanie dokładnie tak, jak je zapamiętałeś.')" />
+        <p class="podpis-bledu">{{ tl.t('Błędy') }}: {{ bledyPisania() }}</p>
+      }
+    }
+  }
+</section>

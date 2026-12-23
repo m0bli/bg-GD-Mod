@@ -31,6 +31,15 @@
 .odliczanie-celnosci strong{color:#35254f;font:700 92px 'Kalam',cursive;line-height:1}
 .odliczanie-celnosci small{color:#817791;font:15px 'Patrick Hand',cursive}
 .wyniki-biezace{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.trener-celnosci .wyniki-biezace{
+  position:fixed;z-index:90;left:50%;bottom:12px;transform:translateX(-50%);
+  width:min(920px,calc(100vw - 28px));margin:0;padding:8px;
+  background:rgba(255,254,249,.97);border:1.5px dashed #9679c4;border-radius:8px;
+  box-shadow:0 5px 22px rgba(40,25,60,.2);backdrop-filter:blur(8px);
+  pointer-events:none
+}
+html.motyw-ciemny .trener-celnosci .wyniki-biezace{background:rgba(36,31,45,.97);border-color:#86729f}
+.trener-celnosci .plansza-celnosci{margin-bottom:94px}
 .wyniki-biezace>div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 7px;background:#fffefa;border:1px dashed #cbbce4;border-radius:5px;text-align:center}
 .wyniki-biezace span{color:#8a8197;font:11px 'Patrick Hand',cursive;letter-spacing:.5px}
 .wyniki-biezace strong{color:#7546c8;font:700 22px 'Kalam',cursive;white-space:nowrap}
@@ -58,6 +67,23 @@
 .przycisk-jasny{background:#fffefa;color:#7546c8}
 .przycisk-jasny:hover:not(:disabled){color:#fff}
 .przyciski-wyniku .link-statystyki{margin:0 0 0 8px}
-@media(max-width:700px){.trener-celnosci{padding:23px 16px}.trener-celnosci .naglowek-gry{margin-bottom:22px}.trener-celnosci .naglowek-gry>p:last-child{font-size:15px}.trener-celnosci .instrukcja{flex-direction:column;gap:5px}.trener-celnosci.wyzwanie-tryb{padding:12px 0 0}.tryby-celnosci{grid-template-columns:1fr;gap:8px}.tryby-celnosci button{min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center}.ikona-trybu{grid-row:1 / span 2}.tryby-celnosci strong,.tryby-celnosci small{grid-column:2}.wyniki-biezace{grid-template-columns:repeat(3,minmax(0,1fr))}.plansza-celnosci{min-height:330px}.wynik-podsumowania{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.trener-celnosci .wyniki-biezace{grid-template-columns:repeat(3,minmax(0,1fr));bottom:7px;width:calc(100vw - 14px);padding:6px}.trener-celnosci .wyniki-biezace strong{font-size:18px}.trener-celnosci .plansza-celnosci{margin-bottom:118px}.trener-celnosci{padding:23px 16px}.trener-celnosci .naglowek-gry{margin-bottom:22px}.trener-celnosci .naglowek-gry>p:last-child{font-size:15px}.trener-celnosci .instrukcja{flex-direction:column;gap:5px}.trener-celnosci.wyzwanie-tryb{padding:12px 0 0}.tryby-celnosci{grid-template-columns:1fr;gap:8px}.tryby-celnosci button{min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center}.ikona-trybu{grid-row:1 / span 2}.tryby-celnosci strong,.tryby-celnosci small{grid-column:2}.wyniki-biezace{grid-template-columns:repeat(3,minmax(0,1fr))}.plansza-celnosci{min-height:330px}.wynik-podsumowania{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.wyniki-biezace strong{font-size:19px}.wyniki-biezace span{font-size:10px}.plansza-celnosci{min-height:285px}.wynik-podsumowania{gap:6px}.wynik-podsumowania strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.trener-celnosci .przycisk,.tryby-celnosci button,.cel-celnosci,.postep-celnosci span{transition:none}}
+
+
+/* Powiększony wariant planszy używany z przełącznika na ekranie minigry. */
+.trener-celnosci.powiekszony-tryb {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 150px);
+  padding: clamp(20px, 3vw, 42px);
+}
+.trener-celnosci.powiekszony-tryb .naglowek-gry { max-width: 940px; }
+.trener-celnosci.powiekszony-tryb .plansza-celnosci {
+  min-height: min(64vh, 760px);
+}
+@media (max-width: 700px) {
+  .trener-celnosci.powiekszony-tryb { padding: 20px 14px; }
+  .trener-celnosci.powiekszony-tryb .plansza-celnosci { min-height: 56vh; }
+}

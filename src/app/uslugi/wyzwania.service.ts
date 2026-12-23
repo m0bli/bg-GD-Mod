@@ -33,7 +33,7 @@ export class WyzwaniaService {
       testowe,
       przypiete: false
     };
-    this.zapisz([wpis, ...this.historia()].slice(0, 100));
+    this.zapisz([wpis, ...this.historia()].slice(0, 30));
   }
 
   dodajNieudanePodejscie(): void {
@@ -75,7 +75,7 @@ export class WyzwaniaService {
         !!w && typeof w.id === 'string' && typeof w.data === 'string' &&
         Array.isArray(w.nazwyGier) && w.nazwyGier.every((n: unknown) => typeof n === 'string') &&
         typeof w.testowe === 'boolean' && typeof w.przypiete === 'boolean'
-      ).slice(0, 100);
+      ).slice(0, 30);
     } catch { return []; }
   }
 

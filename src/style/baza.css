@@ -1,0 +1,51 @@
+:root{
+  color-scheme:light;
+  --bg:#fffdf5;
+  --paper:#fffef9;
+  --ink:#34313a;
+  --muted:#756e88;
+  --purple:#7546c8;
+  --purple-dark:#35254f;
+  --coral:#ff806d;
+  --mint:#79d3c4;
+  --yellow:#f6d66b;
+  --line:#c8dff0;
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  min-width:320px;
+  color:var(--ink);
+  font-family:'Patrick Hand','Segoe UI',Arial,sans-serif;
+  font-size:18px;
+  font-weight:400;
+  background-color:#fffdf5;
+  background-image:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(117,169,211,.30) 32px,transparent 33px),
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.92),transparent 58%);
+  background-attachment:local;
+}
+body:before{
+  content:'';
+  position:fixed;
+  z-index:0;
+  top:0;
+  bottom:0;
+  left:clamp(22px,6.2vw,86px);
+  width:1px;
+  background:rgba(226,105,105,.48);
+  pointer-events:none;
+}
+app-root{position:relative;z-index:1;display:block;min-height:100vh}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+::selection{color:#fff;background:#7546c8}
+h1,h2,h3,h4,.nadtytul,.karta-dol strong,.karta-katalogu h2,.panel-glowny h2,.naglowek-gry h1,.niedostepna h1{
+  font-family:'Kalam','Patrick Hand',cursive!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+}
+p,small,button,a,input,td,th,label,strong,span{font-family:'Patrick Hand','Segoe UI',Arial,sans-serif}
+
+/* Czytelniejsze pismo zeszytowe */
+h1,h2,h3,h4{line-height:1.12}

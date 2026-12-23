@@ -1,10 +1,13 @@
-import { Component, OnDestroy, OnInit, computed, signal, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, signal, inject, viewChild } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Nawigacja } from '../../wspolne/nawigacja/nawigacja';
 import { WSZYSTKIE_GRY } from '../../dane/gry';
 import { WynikiService } from '../../uslugi/wyniki.service';
 import { ObslugaSpacji } from '../../wspolne/dyrektywy/obsluga-spacji.directive';
 import { TrenerCelnosci } from './trener-celnosci/trener-celnosci';
+import { MinigraRozgrywka } from './minigry/minigra-rozgrywka';
+import { UnikajPrzeszkod } from './unikaj-przeszkod/unikaj-przeszkod';
+import { JezykService, type KodJezyka } from '../../uslugi/jezyk.service';
 
 type StanReakcji = 'start' | 'czekanie' | 'teraz' | 'zaWczesnie' | 'wynik';
 type DlugoscTekstu = 'krotki' | 'sredni' | 'dlugi';
@@ -63,26 +66,29 @@ const TEKSTY: Record<DlugoscTekstu, string[]> = {
 
 @Component({
   selector: 'app-gra',
-  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci],
+  imports: [RouterLink, Nawigacja, ObslugaSpacji, TrenerCelnosci, MinigraRozgrywka, UnikajPrzeszkod],
   templateUrl: './gra.html',
   styleUrls: ['./gra-wspolne.css', './gra-czas-reakcji.css', './gra-szybkosc-pisania.css']
 })
 export class Gra implements OnInit, OnDestroy {
+  readonly tl = inject(JezykService);
   private readonly route = inject(ActivatedRoute);
   private readonly wynikiService = inject(WynikiService);
   readonly nazwa = signal('Nie znaleziono gry');
   readonly opis = signal('Ta gra nie istnieje w katalogu.');
   readonly slug = signal('');
+  private readonly unikajPrzeszkod = viewChild(UnikajPrzeszkod);
   readonly czyCzasReakcji = signal(false);
   readonly czySzybkoscPisania = signal(false);
   readonly czyTrenerCelnosci = signal(false);
   readonly stan = signal<StanReakcji>('start');
   readonly ostatniCzas = signal<number | null>(null);
   readonly dlugoscTekstu = signal<DlugoscTekstu>('sredni');
-  readonly tekst = signal(TEKSTY.sredni[0]);
+  readonly tekst = signal('');
   readonly wpisanyTekst = signal('');
   readonly czasPisania = signal<number | null>(null);
   readonly zakonczonePisanie = signal(false);
+  readonly czyPowiekszony = signal(false);
   readonly startPisania = signal<number | null>(null);
   readonly liczbaBledow = signal(0);
   readonly liczbaWpisanychZnakow = signal(0);
@@ -99,6 +105,19 @@ export class Gra implements OnInit, OnDestroy {
   private timer: ReturnType<typeof setTimeout> | undefined;
   private momentStartu = 0;
 
+  constructor() { this.tekst.set(this.tekstyDlaJezyka('sredni')[0]); }
+
+  private tekstyDlaJezyka(dlugosc: DlugoscTekstu): string[] {
+    const lokalne: Partial<Record<KodJezyka, Record<DlugoscTekstu, string[]>>> = {
+      en: { krotki: ['Accuracy comes before speed.'], sredni: ['Typing speed depends on rhythm, accuracy and familiarity with the keyboard. Practise regularly to improve your results.'], dlugi: ['Good typing combines a steady rhythm, accurate keystrokes and focus. Look slightly ahead in the sentence, keep your pace comfortable and remember that punctuation and spaces matter just as much as letters.'] },
+      es: { krotki: ['La precisión es más importante que la velocidad.'], sredni: ['La velocidad al escribir depende del ritmo, la precisión y el conocimiento del teclado. Practica con regularidad para mejorar tus resultados.'], dlugi: ['Escribir bien combina ritmo, precisión y concentración. Intenta mirar unas palabras por delante, mantén un ritmo cómodo y recuerda que los espacios y los signos de puntuación también cuentan.'] },
+      fr: { krotki: ['La précision compte autant que la vitesse.'], sredni: ['La vitesse de frappe dépend du rythme, de la précision et de la connaissance du clavier. Entraînez-vous régulièrement pour progresser.'], dlugi: ['Une bonne frappe associe un rythme régulier, des touches précises et de la concentration. Regardez quelques mots à l’avance, gardez un rythme confortable et n’oubliez pas que les espaces et la ponctuation comptent aussi.'] },
+      hi: { krotki: ['गति से अधिक सटीकता ज़रूरी है।'], sredni: ['टाइपिंग की गति लय, सटीकता और कीबोर्ड की जानकारी पर निर्भर करती है। नियमित अभ्यास से आप अपना परिणाम बेहतर कर सकते हैं।'], dlugi: ['अच्छी टाइपिंग के लिए स्थिर लय, सही अक्षर और एकाग्रता ज़रूरी है। वाक्य में कुछ शब्द आगे तक देखें, सहज गति बनाए रखें और याद रखें कि विराम चिह्न व खाली जगह भी उतने ही महत्वपूर्ण हैं।'] },
+      zh: { krotki: ['准确比速度更重要。'], sredni: ['打字速度取决于节奏、准确性以及对键盘的熟悉程度。坚持练习可以逐步提高成绩。'], dlugi: ['良好的打字需要稳定的节奏、准确的按键和专注力。试着提前观察后面的几个词，保持舒适的速度，并记住空格和标点同样重要。'] }
+    };
+    return lokalne[this.tl.jezyk()]?.[dlugosc] ?? TEKSTY[dlugosc];
+  }
+
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     const gra = WSZYSTKIE_GRY.find(element => element.slug === slug);
@@ -111,8 +130,19 @@ export class Gra implements OnInit, OnDestroy {
 
   ngOnDestroy(): void { if (this.timer) clearTimeout(this.timer); }
 
+  czyMinigraSpecjalna(): boolean {
+    return ['pamiec-kwadraty', 'pamiec-liczb', 'test-stroopa', 'roznica-kolorow',
+      'uderz-krecika', 'skill-check'].includes(this.slug());
+  }
+
   obsluzSpacje(): void {
-    if (this.czyCzasReakcji()) this.kliknijPlansze();
+    this.unikajPrzeszkod()?.akcja();
+    if (!this.czyCzasReakcji()) return;
+    if (this.stan() === 'wynik' || this.stan() === 'zaWczesnie') {
+      this.rozpocznijTest();
+      return;
+    }
+    this.kliknijPlansze();
   }
 
   kliknijPlansze(): void {
@@ -154,9 +184,25 @@ export class Gra implements OnInit, OnDestroy {
     }
   }
 
+  przelaczPowiekszenie(): void {
+    this.czyPowiekszony.update(wartosc => !wartosc);
+  }
+
+  blokujKopiowanie(event: ClipboardEvent): void {
+    event.preventDefault();
+  }
+
+  blokujWklejanie(event: Event): void {
+    event.preventDefault();
+  }
+
   rejestrujWprowadzanie(event: Event): void {
     if (this.zakonczonePisanie()) return;
     const input = event as InputEvent;
+    if (/^insertFrom(?:Paste|Drop)/.test(input.inputType)) {
+      event.preventDefault();
+      return;
+    }
     if (!input.inputType.startsWith('insert')) return;
     const pole = event.target as HTMLTextAreaElement;
     const wprowadzane = input.data ?? input.dataTransfer?.getData('text') ?? '';
@@ -195,7 +241,7 @@ export class Gra implements OnInit, OnDestroy {
   }
 
   nowaProbaPisania(): void {
-    const pula = TEKSTY[this.dlugoscTekstu()];
+    const pula = this.tekstyDlaJezyka(this.dlugoscTekstu());
     const pozostale = pula.filter(t => t !== this.tekst());
     const nowy = pozostale[Math.floor(Math.random() * pozostale.length)] ?? pula[0];
     this.tekst.set(nowy);

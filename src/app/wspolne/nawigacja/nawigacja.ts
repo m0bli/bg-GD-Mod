@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { JezykService } from '../../uslugi/jezyk.service';
 
 @Component({
   selector: 'app-nawigacja',
@@ -7,4 +8,4 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './nawigacja.html',
   styleUrl: './nawigacja.css'
 })
-export class Nawigacja {}
+export class Nawigacja { readonly tl = inject(JezykService); }
