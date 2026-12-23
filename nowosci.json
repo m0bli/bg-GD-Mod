@@ -1,0 +1,17 @@
+[
+  {
+    "nazwa": "Świąteczna aktualizacja",
+    "wersja": "0.3.0",
+    "logi": ["Nowy Świąteczny motyw strony!",
+      "Dodano wszystkie pozostałe minigierki + jest jedna nowa minigierka",
+      "Nowe przejścia między stronami",
+      "Dodano możliwość zmiany języka (Nieskończone wszystkie tłumaczenia)",
+      "Dodano strony: Pomoc, Autorzy, Nowości",
+      "Fajna ruletka na stronie głównej",
+      "Wykresy w statystykach",
+      "Dodano ogłoszenia na stronie głównej",
+      "Dolepszono lekko nawigacje",
+      "Patch 0.3.1 w krótce!"
+    ]
+  }
+]
