@@ -1,66 +1,55 @@
-import { PODLOGA, SZEROKOSC_PLANSZY } from './plansza-przeszkod';
+import { PODLOGA, SZEROKOSC_PLANSZY, WYSOKOSC_PLANSZY } from './plansza-przeszkod';
 
-// Nieruchome warstwy są rysowane tylko przy tworzeniu planszy.
+// Kartkę i rysunki na marginesie wystarczy przygotować raz.
 export function narysujTlo(canvas: HTMLCanvasElement): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.scale(2, 2);
-  const niebo = ctx.createLinearGradient(0, 0, 0, PODLOGA);
-  niebo.addColorStop(0, '#100f39');
-  niebo.addColorStop(0.52, '#50328e');
-  niebo.addColorStop(0.88, '#da639c');
-  niebo.addColorStop(1, '#ff997c');
-  ctx.fillStyle = niebo;
-  ctx.fillRect(0, 0, SZEROKOSC_PLANSZY, PODLOGA);
-
-  ctx.fillStyle = '#ede6ff';
-  for (let i = 1; i < 110; i++) {
-    const x = (i * 193) % SZEROKOSC_PLANSZY;
-    const y = (i * i * 31) % 126;
-    ctx.globalAlpha = 0.3 + (i % 7) / 10;
-    ctx.fillRect(x, y, 1, 1);
-    if (i % 13 === 0) {
-      ctx.fillRect(x - 2, y, 5, 1);
-      ctx.fillRect(x, y - 2, 1, 5);
-    }
+  ctx.fillStyle = '#fffdf5';
+  ctx.fillRect(0, 0, SZEROKOSC_PLANSZY, WYSOKOSC_PLANSZY);
+  ctx.fillStyle = '#c8dff0';
+  for (let y = PODLOGA % 24; y < WYSOKOSC_PLANSZY; y += 24) {
+    ctx.fillRect(0, y, SZEROKOSC_PLANSZY, 0.9);
   }
-  ctx.globalAlpha = 1;
-
-  const blask = ctx.createRadialGradient(491, 97, 30, 491, 97, 119);
-  blask.addColorStop(0, '#ff997989');
-  blask.addColorStop(1, '#ff749400');
-  ctx.fillStyle = blask;
-  ctx.fillRect(370, 0, 240, PODLOGA);
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(491, 97, 49, 0, Math.PI * 2);
-  ctx.clip();
-  const slonce = ctx.createLinearGradient(0, 48, 0, 146);
-  slonce.addColorStop(0, '#fff0a8');
-  slonce.addColorStop(1, '#ff6699');
-  ctx.fillStyle = slonce;
-  ctx.fillRect(440, 48, 102, 43);
-  for (let i = 0; i < 7; i++) ctx.fillRect(440, 93 + i * 8, 102, 7 - i * 0.8);
-  ctx.restore();
-
-  for (const [kolor, wysokosci] of [
-    ['#503578', [103, 128, 99, 135, 111, 143, 132, 153, 111, 137, 122, 147, 113, 127, 93, 121, 104]],
-    ['#2c225e', [135, 146, 127, 158, 133, 142, 165, 139, 158, 147, 163, 138, 155, 151, 129, 145, 118]]
-  ] as const) {
-    ctx.fillStyle = kolor;
+  ctx.fillStyle = '#efaaaa';
+  ctx.fillRect(41, 0, 1, WYSOKOSC_PLANSZY);
+  for (const y of [41, 115, 189]) {
+    ctx.fillStyle = '#e0dae7';
     ctx.beginPath();
-    ctx.moveTo(0, PODLOGA);
-    wysokosci.forEach((y, i) => ctx.lineTo(i * 40, y));
-    ctx.lineTo(SZEROKOSC_PLANSZY, PODLOGA);
+    ctx.arc(17, y, 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = '#bfb6cf';
+    ctx.stroke();
   }
 
-  for (let i = 0; i < 50; i++) {
-    const x = i * 13;
-    const y = 151 + ((i * 19) % 33);
-    ctx.fillStyle = '#1a1646';
-    ctx.fillRect(x, y, 14, PODLOGA - y);
-    ctx.fillStyle = '#6952af';
-    for (let j = y + 4; j < PODLOGA; j += 7) ctx.fillRect(x + 3, j, 4, 2);
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#977bbb';
+  ctx.setLineDash([4, 5]);
+  ctx.stroke(new Path2D('M401 78 C434 86 484 75 481 50 C478 27 447 41 463 62 Q485 89 553 51'));
+  ctx.setLineDash([]);
+  const samolot = new Path2D('M537 40 L602 22 L565 68 L559 49 Z');
+  ctx.fillStyle = '#eae2ff';
+  ctx.fill(samolot);
+  ctx.strokeStyle = '#745398';
+  ctx.stroke(samolot);
+  ctx.stroke(new Path2D('M559 49 L602 22 L554 55 L555 63 L562 59'));
+
+  ctx.strokeStyle = '#80adce';
+  ctx.stroke(new Path2D('M80 71 C56 71 65 47 82 52 C83 28 120 27 122 51 C141 43 152 71 132 71 Z'));
+  ctx.stroke(new Path2D('M98 78 L121 78 M128 78 L133 78'));
+  ctx.fillStyle = '#ffe387';
+  ctx.strokeStyle = '#be8c38';
+  for (const [x, y, rozmiar] of [[166, 35, 10], [200, 73, 6], [511, 29, 6], [606, 85, 8]]) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const kat = i * Math.PI / 5 - 1.4;
+      const r = i % 2 ? rozmiar * 0.46 : rozmiar;
+      ctx.lineTo(x + Math.cos(kat) * r, y + Math.sin(kat) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
   }
 }

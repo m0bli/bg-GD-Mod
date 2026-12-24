@@ -118,29 +118,27 @@ export class UnikajPrzeszkod implements AfterViewInit, OnDestroy {
 
     ctx.clearRect(0, 0, SZEROKOSC_PLANSZY, WYSOKOSC_PLANSZY);
     const { dystans, y, obrot, trafienie } = this.plansza;
-    ctx.fillStyle = '#110e31';
-    ctx.fillRect(0, PODLOGA, SZEROKOSC_PLANSZY, WYSOKOSC_PLANSZY - PODLOGA);
-    ctx.strokeStyle = '#42338a';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#9786b4';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    for (let x = -(dystans % 42); x < SZEROKOSC_PLANSZY + 42; x += 42) {
-      ctx.moveTo(x, PODLOGA);
-      ctx.lineTo(x - 25, WYSOKOSC_PLANSZY);
+    for (let x = -(dystans % 14); x < SZEROKOSC_PLANSZY + 14; x += 14) {
+      ctx.moveTo(x, PODLOGA + 2);
+      ctx.lineTo(x - 9, PODLOGA + 12);
     }
     ctx.stroke();
-    ctx.fillStyle = '#42338a';
-    for (const dy of [7, 17, 33]) ctx.fillRect(0, PODLOGA + dy, SZEROKOSC_PLANSZY, 1);
-    ctx.fillStyle = '#9b7aff';
-    ctx.fillRect(0, PODLOGA, SZEROKOSC_PLANSZY, 4);
-    ctx.fillStyle = '#f6edff';
-    ctx.fillRect(0, PODLOGA, SZEROKOSC_PLANSZY, 1.5);
+    ctx.strokeStyle = '#45345e';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(0, PODLOGA);
+    ctx.lineTo(SZEROKOSC_PLANSZY, PODLOGA);
+    ctx.stroke();
 
     for (const kolec of [...this.plansza.kolce(), ...this.plansza.kolce(true)]) {
       this.rysujKolec(ctx, kolec);
     }
 
     const polowa = BOK_KOSTKI / 2;
-    ctx.fillStyle = '#67ffed';
+    ctx.fillStyle = '#7546c8';
     for (let i = 3; i < this.slad.length; i += 4) {
       const bok = 10 - i / 5;
       ctx.globalAlpha = 0.8 - i / 50;
@@ -150,24 +148,26 @@ export class UnikajPrzeszkod implements AfterViewInit, OnDestroy {
     ctx.save();
     ctx.translate(X_KOSTKI + polowa, y + polowa);
     ctx.rotate(obrot);
-    ctx.fillStyle = trafienie ? '#ff527f' : '#34edce';
+    ctx.fillStyle = trafienie ? '#ff806d' : '#79d3c4';
     ctx.fillRect(-polowa, -polowa, BOK_KOSTKI, BOK_KOSTKI);
-    ctx.strokeStyle = '#edfffc';
+    ctx.strokeStyle = '#35254f';
     ctx.lineWidth = 2;
     ctx.strokeRect(1 - polowa, 1 - polowa, BOK_KOSTKI - 2, BOK_KOSTKI - 2);
-    ctx.fillStyle = '#12233f';
-    ctx.fillRect(-10, -7, 20, 14);
-    ctx.fillStyle = '#edfffc';
-    ctx.fillRect(-4, -4, 3, 8);
-    ctx.fillRect(4, -4, 3, 8);
+    ctx.fillStyle = '#35254f';
+    ctx.fillRect(-6, -6, 3, 6);
+    ctx.fillRect(4, -6, 3, 6);
+    ctx.beginPath();
+    ctx.moveTo(-5, 4);
+    ctx.quadraticCurveTo(0, 9, 6, 3);
+    ctx.stroke();
     ctx.restore();
   }
 
   private rysujKolec(ctx: CanvasRenderingContext2D, { x, podstawa, czubek }: Kolec): void {
     const srodek = x + SZEROKOSC_KOLCA / 2;
-    ctx.fillStyle = podstawa === PODLOGA ? '#ff6248' : '#ef47bc';
-    ctx.strokeStyle = '#fff5dd';
-    ctx.lineWidth = 1.5;
+    ctx.fillStyle = podstawa === PODLOGA ? '#ff917f' : '#c1a4f6';
+    ctx.strokeStyle = '#35254f';
+    ctx.lineWidth = 2;
     ctx.lineJoin = 'round';
     ctx.beginPath();
     ctx.moveTo(x, podstawa);
@@ -176,13 +176,16 @@ export class UnikajPrzeszkod implements AfterViewInit, OnDestroy {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#431147';
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = '#35254f70';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x + 5, podstawa);
-    ctx.lineTo(srodek, czubek + (podstawa - czubek) * 0.27);
-    ctx.lineTo(x + SZEROKOSC_KOLCA - 5, podstawa);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff88';
-    ctx.fillRect(x, podstawa - 1, SZEROKOSC_KOLCA, 2);
+    for (let i = 0; i < 10; i++) {
+      ctx.moveTo(x + i * 6, podstawa);
+      ctx.lineTo(x + i * 6 - 24, czubek);
+    }
+    ctx.stroke();
+    ctx.restore();
   }
 }

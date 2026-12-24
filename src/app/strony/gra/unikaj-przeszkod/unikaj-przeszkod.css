@@ -15,13 +15,13 @@
   padding: 0.4rem 0.7rem;
   color: #50397b;
   background: #f1ebff;
-  border: 1px solid #cbb9ec;
+  border: 1.5px dashed #aa8fd5;
   border-radius: 0.4rem;
 }
 
 .trudnosci button[aria-pressed='true'] {
   color: white;
-  background: #683ec1;
+  background: #7546c8;
   border-color: #53259e;
   box-shadow: 0 2px 0 #43217b;
   font-weight: 700;
@@ -29,7 +29,7 @@
 
 .wynik {
   margin: 0;
-  color: #54348d;
+  color: var(--purple-dark);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -40,9 +40,9 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #53688e;
-  border-radius: 0.65rem;
-  background: #121b30;
+  border: 2px dashed #ad97ce;
+  border-radius: 5px 10px 6px 9px;
+  background: #fffdf5;
   touch-action: manipulation;
   cursor: pointer;
 }
@@ -55,7 +55,7 @@
 
 .plansza:focus-visible,
 .trudnosci button:focus-visible {
-  outline: 2px solid #4f80e2;
+  outline: 2px solid #7546c8;
   outline-offset: 3px;
 }
 
@@ -65,12 +65,13 @@
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.45rem 0.85rem;
-  color: #121b30;
-  background: #75ffe0;
-  box-shadow: 0 3px 0 #258d92, 0 5px 16px #100f39aa;
+  color: #fff;
+  background: #7546c8;
+  border: 2px dashed #35254f;
+  box-shadow: 3px 3px 0 #35254f;
   white-space: nowrap;
   border-radius: 0.4rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .status {
