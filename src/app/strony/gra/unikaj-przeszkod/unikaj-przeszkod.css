@@ -12,22 +12,25 @@
 }
 
 .trudnosci button {
-  padding: 0.4rem 0.65rem;
-  color: #e7edff;
-  background: #202d47;
-  border: 1px solid #53688e;
+  padding: 0.4rem 0.7rem;
+  color: #50397b;
+  background: #f1ebff;
+  border: 1.5px dashed #aa8fd5;
   border-radius: 0.4rem;
 }
 
 .trudnosci button[aria-pressed='true'] {
-  color: #121b30;
-  background: #72f0da;
-  border-color: #72f0da;
+  color: white;
+  background: #7546c8;
+  border-color: #53259e;
+  box-shadow: 0 2px 0 #43217b;
   font-weight: 700;
 }
 
 .wynik {
   margin: 0;
+  color: var(--purple-dark);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -37,9 +40,9 @@
   width: 100%;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #53688e;
-  border-radius: 0.65rem;
-  background: #121b30;
+  border: 2px dashed #ad97ce;
+  border-radius: 5px 10px 6px 9px;
+  background: #fffdf5;
   touch-action: manipulation;
   cursor: pointer;
 }
@@ -52,23 +55,54 @@
 
 .plansza:focus-visible,
 .trudnosci button:focus-visible {
-  outline: 2px solid #4f80e2;
+  outline: 2px solid #7546c8;
   outline-offset: 3px;
 }
 
 .akcja {
   position: absolute;
-  top: 50%;
+  top: 21%;
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 0.45rem 0.85rem;
-  color: #121b30;
-  background: #edf3ff;
+  color: #fff;
+  background: #7546c8;
+  border: 2px dashed #35254f;
+  box-shadow: 3px 3px 0 #35254f;
+  white-space: nowrap;
   border-radius: 0.4rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .status {
   min-height: 1.5em;
   margin: 0.5rem 0 0;
+}
+
+.plansza .tlo {
+  position: absolute;
+  inset: 0;
+}
+
+.plansza .gra {
+  position: relative;
+}
+
+.wynik strong {
+  display: inline-block;
+  min-width: 2ch;
+  font-size: 1.3em;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .trudnosci {
+    gap: 4px;
+  }
+
+  .trudnosci button,
+  .akcja {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.4rem;
+  }
 }

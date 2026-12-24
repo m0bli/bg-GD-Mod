@@ -6,7 +6,7 @@ export const BOK_KOSTKI = 28;
 export const SZEROKOSC_KOLCA = 36;
 export const KROK = 1 / 240;
 
-const PREDKOSC = 400;
+export const PREDKOSC = 400;
 const GRAWITACJA = 2150;
 const IMPULS_SKOKU = 530;
 const ODSTEP_PAR = 360;
