@@ -11,7 +11,8 @@
 <button #strefaSkoku type="button" class="plansza" aria-describedby="instrukcja-przeszkod"
   [attr.aria-label]="tl.t(stan() === 'gra' ? 'Skocz' : stan() === 'koniec' ? 'Zagraj ponownie' : 'Rozpocznij grę')"
   (click)="akcja()" (keydown.space)="spacjaNaPlanszy($event)">
-  <canvas #plansza width="1280" height="480" aria-hidden="true"></canvas>
+  <canvas #tlo class="tlo" width="1280" height="480" aria-hidden="true"></canvas>
+  <canvas #plansza class="gra" width="1280" height="480" aria-hidden="true"></canvas>
   @if (stan() !== 'gra') {
     <span class="akcja">{{ tl.t(stan() === 'koniec' ? 'Zagraj ponownie' : 'Rozpocznij grę') }}</span>
   }
